@@ -1,0 +1,41 @@
+<resources>
+    <string name="app_name">CodeBloom</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Beranda</string>
+    <string name="nav_gallery">Galeri</string>
+    <string name="nav_profile">Profil</string>
+
+    <!-- Auth: Login (Screen 01) -->
+    <string name="auth_tagline">Quiz Coding Builder</string>
+    <string name="login_title">Masuk ke Akunmu</string>
+    <string name="login_subtitle">Lanjutkan progres belajar Kotlin &amp; rakit koleksi karyamu secara offline.</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="btn_login">Masuk Sekarang</string>
+    <string name="login_no_account_prefix">Belum punya akun?</string>
+    <string name="login_go_to_register">Daftar</string>
+
+    <!-- Auth: Register (Screen 02) -->
+    <string name="register_title">Daftar Akun Baru</string>
+    <string name="register_subtitle">Buat akun lokal untuk menyimpan XP, streak, koleksi galeri, dan riwayat kuismu.</string>
+    <string name="hint_full_name">Nama Lengkap</string>
+    <string name="hint_confirm_password">Konfirmasi Password</string>
+    <string name="btn_register">Daftar &amp; Mulai Bermain</string>
+    <string name="register_have_account_prefix">Sudah punya akun?</string>
+    <string name="register_go_to_login">Masuk</string>
+    <string name="cd_back">Kembali</string>
+    <string name="cd_logo">Logo CodeBloom</string>
+
+    <!-- Validation Checklist -->
+    <string name="check_name_valid">✓ Nama lengkap minimal 2 karakter</string>
+    <string name="check_name_pending">• Nama lengkap minimal 2 karakter</string>
+    <string name="check_email_valid">✓ Format email valid</string>
+    <string name="check_email_pending">• Masukkan format email valid (contoh@email.com)</string>
+    <string name="check_password_valid">✓ Password minimal 6 karakter &amp; cocok</string>
+    <string name="check_password_pending">• Password minimal 6 karakter &amp; konfirmasi harus cocok</string>
+
+    <!-- Auth Errors -->
+    <string name="error_empty_login">Email dan password wajib diisi</string>
+    <string name="error_invalid_email">Format email tidak valid</string>
+</resources>

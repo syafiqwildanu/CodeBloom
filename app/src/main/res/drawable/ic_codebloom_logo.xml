@@ -1,0 +1,30 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="56dp"
+    android:height="56dp"
+    android:viewportWidth="56"
+    android:viewportHeight="56">
+    <!-- Lingkaran latar mint lembut -->
+    <path
+        android:fillColor="#DCFCE7"
+        android:pathData="M28,0A28,28 0 1,1 28,56A28,28 0 1,1 28,0Z" />
+    <!-- Batang tanaman -->
+    <path
+        android:fillColor="#1B4332"
+        android:pathData="M26.5,26h3v16h-3z" />
+    <!-- Daun kiri -->
+    <path
+        android:fillColor="#2E7D32"
+        android:pathData="M26.5,33C19,33 15,27 15,21C21,21 26.5,25 26.5,33Z" />
+    <!-- Daun kanan -->
+    <path
+        android:fillColor="#2E7D32"
+        android:pathData="M29.5,29C37,29 41,23 41,17C35,17 29.5,21 29.5,29Z" />
+    <!-- Kelopak / kuncup matahari emas -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M28,12C31.31,12 34,14.69 34,18C34,21.31 31.31,24 28,24C24.69,24 22,21.31 22,18C22,14.69 24.69,12 28,12Z" />
+    <!-- Pot kecil -->
+    <path
+        android:fillColor="#1B4332"
+        android:pathData="M20,40h16l-2,7H22z" />
+</vector>

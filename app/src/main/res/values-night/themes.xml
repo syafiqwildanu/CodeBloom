@@ -1,0 +1,22 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Pertahankan tampilan Light Green LT sesuai desain Figma meski sistem HP dalam mode gelap -->
+    <style name="Base.Theme.CodeBloom" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/brand_leaf_green</item>
+        <item name="colorOnPrimary">@color/surface_card</item>
+        <item name="colorPrimaryContainer">@color/brand_mint_soft</item>
+        <item name="colorOnPrimaryContainer">@color/brand_forest_dark</item>
+        <item name="colorSecondary">@color/accent_sun_gold</item>
+        <item name="colorOnSecondary">@color/text_primary</item>
+        <item name="colorSecondaryContainer">@color/accent_gold_soft</item>
+        <item name="colorOnSecondaryContainer">@color/accent_gold_text</item>
+        <item name="colorError">@color/status_collapse_red</item>
+        <item name="colorOnError">@color/surface_card</item>
+        <item name="colorSurface">@color/surface_card</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/surface_border</item>
+        <item name="android:windowBackground">@color/surface_page_bg</item>
+        <item name="android:statusBarColor">@color/surface_page_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

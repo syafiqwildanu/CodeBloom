@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.codebloom.ui.auth.LoginFragment"
+        android:label="Login" />
+
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.example.codebloom.ui.auth.RegisterFragment"
+        android:label="Daftar Akun" />
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.codebloom.ui.home.HomeFragment"
+        android:label="Beranda" />
+
+    <fragment
+        android:id="@+id/chapterMapFragment"
+        android:name="com.example.codebloom.ui.home.ChapterMapFragment"
+        android:label="Peta Materi" />
+
+    <fragment
+        android:id="@+id/galleryFragment"
+        android:name="com.example.codebloom.ui.gallery.GalleryFragment"
+        android:label="Galeri" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.codebloom.ui.profile.ProfileFragment"
+        android:label="Profil" />
+
+    <fragment
+        android:id="@+id/quizFragment"
+        android:name="com.example.codebloom.ui.quiz.QuizFragment"
+        android:label="Kuis">
+        <argument
+            android:name="chapterNumber"
+            android:defaultValue="1"
+            app:argType="integer" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/victoryFragment"
+        android:name="com.example.codebloom.ui.quiz.VictoryFragment"
+        android:label="Victory">
+        <argument
+            android:name="chapterNumber"
+            android:defaultValue="1"
+            app:argType="integer" />
+        <argument
+            android:name="earnedXp"
+            android:defaultValue="500"
+            app:argType="integer" />
+        <argument
+            android:name="livesLeft"
+            android:defaultValue="3"
+            app:argType="integer" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/failedFragment"
+        android:name="com.example.codebloom.ui.quiz.FailedFragment"
+        android:label="Gagal">
+        <argument
+            android:name="chapterNumber"
+            android:defaultValue="1"
+            app:argType="integer" />
+        <argument
+            android:name="lastQuestionJson"
+            android:defaultValue=""
+            app:argType="string" />
+        <argument
+            android:name="selectedIndex"
+            android:defaultValue="-1"
+            app:argType="integer" />
+    </fragment>
+
+</navigation>
