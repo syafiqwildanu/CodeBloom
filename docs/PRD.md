@@ -6,7 +6,7 @@
 > - **Nama Aplikasi:** CodeBloom — Quiz Coding Builder
 > - **Platform Target:** Android (Android Studio · Kotlin · Material Design 3 · Min SDK 24 / Android 7.0)
 > - **Desain & Prototype Figma:** [CodeBloom — Quiz Coding Builder (Android UI · 24 Layar Interaktif)](https://www.figma.com/design/EhVJFTWlf3QYI5iTpgM9GR/CodeBloom---Quiz-Coding-Builder--Android-UI-?node-id=0-1&p=f&t=bSD5DKg4iPVn4d3d-0)
-> - **Status Dokumen:** Final v1.4 (Updated 3 Des 2026 — Tahap 0 & Tahap 1 Anggota 1 Selesai & Teruji + Panduan PR & Merge GitHub + Blueprint Kode per File)
+> - **Status Dokumen:** Final v1.5 (Updated 3 Des 2026 — Daftar Nama 7 Anggota, Peta Lengkap Posisi File per Anggota, Sinkron Package `com.example.codebloom`, Checklist Progres Tahap 0 & 1, Panduan PR & Merge GitHub)
 
 ---
 
@@ -278,7 +278,7 @@ Setiap bab memiliki **6 layar** dengan pola konsisten: **4 layar soal progresif 
 
 ### 5.2 Struktur Direktori Proyek Android Studio
 ```text
-com.kelompok.codebloom/
+com.example.codebloom/
 ├── data/
 │   ├── local/
 │   │   ├── AppDatabase.kt
@@ -385,15 +385,15 @@ erDiagram
 
 Pembagian kerja berikut **sinkron dengan kartu pembagian tim di Figma** agar seluruh 7 anggota memiliki porsi yang adil, jelas batas modulnya, dan minim konflik Git:
 
-| Anggota | Peran Utama | Branch Git Wajib | Cakupan Layar & Modul | Deliverable Utama |
-| :--- | :--- | :--- | :--- | :--- |
-| **Anggota 1** | Lead Setup & Auth UI | `feat/auth-ui` | Setup Repo, Gradle, Theme/Colors, Navigasi Utama, Splash, **Screen 01 (Login)** & **Screen 02 (Daftar)** | Skeleton proyek, navigasi Bottom Nav & Auth Graph, UI Login & Register dengan validasi form |
-| **Anggota 2** | UI/UX & Asset Specialist | `feat/assets-audio` | Pemeliharaan Figma, ekspor seluruh **18 Vector Drawable** (6 tahap Bunga, 6 tahap Roket, 6 tahap Robot), ikon UI, dan aset audio (`res/raw/`) | Paket lengkap `.xml` Vector Drawable rapi + file audio `sfx_*` + panduan aset |
-| **Anggota 3** | Data, Auth & Database | `feat/room-database` | `AppDatabase` (Room), `UserEntity`, `ChapterProgressEntity`, `QuizHistoryEntity`, `PasswordHasher`, `SessionManager`, `AuthRepository`, `QuizRepository` | Database berjalan penuh, auto-login, penyimpanan progres & riwayat kuis per akun |
-| **Anggota 4** | Home, Peta & Profil UI | `feat/home-map-profile` | **Screen 03 (Beranda)**, **Screen 04 (Peta Materi)**, **Screen 06 (Profil Akun & Riwayat Kuis + Toggle Suara/Haptic + Logout)** | 3 halaman utama terhubung langsung ke Room DB & SessionManager |
-| **Anggota 5** | Core Gameplay & Logic | `feat/quiz-engine` | `QuizViewModel`, sistem 3 nyawa, perhitungan XP, kartu kode monospace, komponen `QuizOption`, **Layar Victory (`B1-5`, `B2-5`, `B3-5`)** & **Layar Gagal (`B1-X`, `B2-X`, `B3-X`)** | Logika kuis anti-bug, transisi ke Victory/Gagal, evaluasi jawaban terakhir |
-| **Anggota 6** | Visual Builder & Galeri | `feat/builder-gallery` | `BuilderStageView` (animasi tumbuh/rakit Stage 1–5 + efek getar/runtuh), `SoundHapticHelper`, dan **Screen 05 (Galeri Koleksi + Filter Chip)** | Animasi pertumbuhan/rakitan halus untuk 3 objek & halaman Galeri terpisah |
-| **Anggota 7** | Konten Soal, QA & Presentasi | `feat/question-bank-qa` | Penyusunan **30–45 soal Kotlin/Android** + pembahasan di `questions.json`, integrasi & QA Testing seluruh skenario, Laporan UAS & Slide Demo | `questions.json` tervalidasi, laporan bug/QA selesai, dokumen laporan & skrip demo UAS |
+| No | Nama Anggota | Peran Utama | Branch Git Wajib | Cakupan Layar & Modul | Deliverable Utama |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **1** | **Syafiq** *(Anggota 1 · Lead)* | Lead Setup & Auth UI | `feat/auth-ui` | Setup Repo, Gradle, Theme/Colors, Navigasi Utama, Splash, **Screen 01 (Login)** & **Screen 02 (Daftar)** | Skeleton proyek, navigasi Bottom Nav & Auth Graph, UI Login & Register dengan validasi form |
+| **2** | **Husen** *(Anggota 2)* | UI/UX & Asset Specialist | `feat/assets-audio` | Pemeliharaan Figma, ekspor seluruh **18 Vector Drawable** (6 tahap Bunga, 6 tahap Roket, 6 tahap Robot), ikon UI, dan aset audio (`res/raw/`) | Paket lengkap `.xml` Vector Drawable rapi + file audio `sfx_*` + panduan aset |
+| **3** | **Zacky Alan** *(Anggota 3)* | Data, Auth & Database | `feat/room-database` | `AppDatabase` (Room), `UserEntity`, `ChapterProgressEntity`, `QuizHistoryEntity`, `PasswordHasher`, `SessionManager`, `AuthRepository`, `QuizRepository` | Database berjalan penuh, auto-login, penyimpanan progres & riwayat kuis per akun |
+| **4** | **Zahra** *(Anggota 4)* | Home, Peta & Profil UI | `feat/home-map-profile` | **Screen 03 (Beranda)**, **Screen 04 (Peta Materi)**, **Screen 06 (Profil Akun & Riwayat Kuis + Toggle Suara/Haptic + Logout)** | 3 halaman utama terhubung langsung ke Room DB & SessionManager |
+| **5** | **Agnes** *(Anggota 5)* | Core Gameplay & Logic | `feat/quiz-engine` | `QuizViewModel`, sistem 3 nyawa, perhitungan XP, kartu kode monospace, komponen `QuizOption`, **Layar Victory (`B1-5`, `B2-5`, `B3-5`)** & **Layar Gagal (`B1-X`, `B2-X`, `B3-X`)** | Logika kuis anti-bug, transisi ke Victory/Gagal, evaluasi jawaban terakhir |
+| **6** | **Zazkia** *(Anggota 6)* | Visual Builder & Galeri | `feat/builder-gallery` | `BuilderStageView` (animasi tumbuh/rakit Stage 1–5 + efek getar/runtuh), `SoundHapticHelper`, dan **Screen 05 (Galeri Koleksi + Filter Chip)** | Animasi pertumbuhan/rakitan halus untuk 3 objek & halaman Galeri terpisah |
+| **7** | **Hairun** *(Anggota 7)* | Konten Soal, QA & Presentasi | `feat/question-bank-qa` | Penyusunan **30–45 soal Kotlin/Android** + pembahasan di `questions.json`, integrasi & QA Testing seluruh skenario, Laporan UAS & Slide Demo | `questions.json` tervalidasi, laporan bug/QA selesai, dokumen laporan & skrip demo UAS |
 
 ### 7.1 Strategi Branch Git & Fungsi `main` vs `dev`
 
@@ -402,25 +402,112 @@ feat/<fitur-anggota>  ──(Pull Request)──▶  dev  ──(PR Rilis Stabil
    (meja kerja)                        (ruang gabung)               (versi final demo)
 ```
 
-- **`main` (Versi Stabil Siap Demo):** Hanya berisi kode yang 100% stabil, bebas error build, dan siap didemokan/dikumpulkan. **Tidak boleh ada anggota yang push langsung ke `main`.** Hanya di-update melalui **Pull Request `dev` → `main`** oleh Ketua Tim / Anggota 1.
+- **`main` (Versi Stabil Siap Demo):** Hanya berisi kode yang 100% stabil, bebas error build, dan siap didemokan/dikumpulkan. **Tidak boleh ada anggota yang push langsung ke `main`.** Hanya di-update melalui **Pull Request `dev` → `main`** oleh Ketua Tim (**Syafiq · Anggota 1**).
 - **`dev` (Cabang Integrasi Tim):** Tempat menggabungkan hasil kerja seluruh 7 anggota dan melakukan pengujian bersama. Semua anggota membuat branch fitur **dari `dev`**, rutin menarik update (`git pull origin dev`), dan mengirim **Pull Request ke `dev`**.
 - **Branch Fitur per Anggota (`feat/...`):**
-  1. Anggota 1 → `feat/auth-ui`
-  2. Anggota 2 → `feat/assets-audio`
-  3. Anggota 3 → `feat/room-database`
-  4. Anggota 4 → `feat/home-map-profile`
-  5. Anggota 5 → `feat/quiz-engine`
-  6. Anggota 6 → `feat/builder-gallery`
-  7. Anggota 7 → `feat/question-bank-qa`
+  1. **Syafiq** *(Anggota 1)* → `feat/auth-ui`
+  2. **Husen** *(Anggota 2)* → `feat/assets-audio`
+  3. **Zacky Alan** *(Anggota 3)* → `feat/room-database`
+  4. **Zahra** *(Anggota 4)* → `feat/home-map-profile`
+  5. **Agnes** *(Anggota 5)* → `feat/quiz-engine`
+  6. **Zazkia** *(Anggota 6)* → `feat/builder-gallery`
+  7. **Hairun** *(Anggota 7)* → `feat/question-bank-qa`
 - **Aturan Wajib:** Selalu jalankan `git pull origin dev` sebelum mulai bekerja dan lakukan *Pull Request* ke `dev` minimal 2x seminggu. Panduan langkah demi langkah membuat PR & melakukan Merge di GitHub tersedia lengkap di **Bagian 10.4**.
 
 ### 7.2 Jadwal Pengerjaan (*Roadmap 4 Minggu*)
 | Minggu | Fokus Utama | Target Selesai (*Milestone*) |
 | :--- | :--- | :--- |
-| **Minggu 1** | Setup Proyek, Aset & Database | Repo & Gradle siap (A1), 18 Vector + Audio diekspor (A2), Room DB & Auth Repo jalan (A3), draft `questions.json` Bab 1–3 selesai (A7). |
-| **Minggu 2** | Implementasi Layar Utama & Engine Kuis | Login/Register jalan (A1), Beranda/Peta/Profil jadi (A4), `QuizViewModel` + Gameplay UI jalan (A5), `BuilderStageView` tahap 1–5 jalan (A6). |
+| **Minggu 1** | Setup Proyek, Aset & Database | Repo & Gradle siap (**Syafiq**), 18 Vector + Audio diekspor (**Husen**), Room DB & Auth Repo jalan (**Zacky Alan**), draft `questions.json` Bab 1–3 selesai (**Hairun**). |
+| **Minggu 2** | Implementasi Layar Utama & Engine Kuis | Login/Register jalan (**Syafiq**), Beranda/Peta/Profil jadi (**Zahra**), `QuizViewModel` + Gameplay UI jalan (**Agnes**), `BuilderStageView` tahap 1–5 jalan (**Zazkia**). |
 | **Minggu 3** | Integrasi Penuh & Animasi | Integrasi seluruh 24 alur layar di branch `dev`, Victory/Gagal sinkron dengan Galeri & Riwayat Profil, Audio & Haptic aktif sesuai toggle Profil. |
-| **Minggu 4** | QA Testing, Polish & Persiapan Demo UAS | Uji seluruh *Acceptance Criteria* pada emulator & HP fisik (A7 + semua), perbaikan bug, build APK rilis, laporan UAS & latihan demo. |
+| **Minggu 4** | QA Testing, Polish & Persiapan Demo UAS | Uji seluruh *Acceptance Criteria* pada emulator & HP fisik (**Hairun** + semua), perbaikan bug, build APK rilis, laporan UAS & latihan demo. |
+
+### 7.3 Peta Lengkap Posisi File per Anggota (Wajib Baca Sebelum Ngoding!)
+
+> [!TIP]
+> **Cara Membaca Path di Android Studio:**
+> - Jika panel kiri Android Studio disetel ke tampilan **Project**, path folder persis seperti tabel di bawah (`app/src/main/java/com/example/codebloom/...` dan `app/src/main/res/...`).
+> - Jika disetel ke tampilan **Android**, maka:
+>   - `app/src/main/java/com/example/codebloom/` tampil sebagai **`app → java → com.example.codebloom`**
+>   - `app/src/main/res/` tampil sebagai **`app → res`**
+> - Keterangan Status:
+>   - **`✅ SUDAH SELESAI`** = Sudah dibuat & teruji oleh Syafiq (jangan diubah tanpa koordinasi).
+>   - **`✏️ UBAH FILE YANG SUDAH ADA`** = File placeholder sudah tersedia di repo — cukup buka file tersebut lalu ganti isinya (JANGAN buat file duplikat di folder lain!).
+>   - **`🆕 BUAT FILE BARU`** = File/folder belum ada — klik kanan pada folder induknya di Android Studio lalu buat file/package baru di lokasi tersebut.
+
+#### 1. Syafiq *(Anggota 1 · `feat/auth-ui`)*
+| Posisi File Lengkap (dari Root Proyek) | Status | Keterangan |
+| :--- | :--- | :--- |
+| `gradle/libs.versions.toml`, `build.gradle.kts`, `app/build.gradle.kts` | `✅ SUDAH SELESAI` | Setup Gradle AGP 9.3.3, KSP, Room, Navigation, ViewBinding |
+| `app/src/main/res/values/colors.xml`, `themes.xml`, `values-night/themes.xml`, `strings.xml` | `✅ SUDAH SELESAI` | Token warna Figma, tema Material 3 Light, teks string |
+| `app/src/main/res/menu/bottom_nav_menu.xml` & `app/src/main/res/navigation/nav_graph.xml` | `✅ SUDAH SELESAI` | 3 tab Bottom Nav & 9 tujuan Fragment + argumen |
+| `app/src/main/res/layout/activity_main.xml`, `fragment_login.xml`, `fragment_register.xml` | `✅ SUDAH SELESAI` | Layout utama & layar Auth (Screen 01 & 02) |
+| `app/src/main/java/com/example/codebloom/MainActivity.kt` | `✅ SUDAH SELESAI` | Bottom Nav visibility listener & Auto-Login |
+| `app/src/main/java/com/example/codebloom/ui/auth/LoginFragment.kt` & `RegisterFragment.kt` | `✅ SUDAH SELESAI` | Logika Login & validasi real-time Register |
+
+#### 2. Husen *(Anggota 2 · `feat/assets-audio`)*
+| Posisi File Lengkap (dari Root Proyek) | Status | Keterangan |
+| :--- | :--- | :--- |
+| `app/src/main/res/drawable/ic_flower_1_pot.xml` s/d `ic_flower_failed.xml` *(6 file)* | `🆕 BUAT FILE BARU` | Impor SVG Bab 1 dari Figma via *klik kanan `res/drawable` → New → Vector Asset* |
+| `app/src/main/res/drawable/ic_rocket_1_nozzle.xml` s/d `ic_rocket_failed.xml` *(6 file)* | `🆕 BUAT FILE BARU` | Impor SVG Bab 2 dari Figma via *New → Vector Asset* |
+| `app/src/main/res/drawable/ic_robot_1_legs.xml` s/d `ic_robot_failed.xml` *(6 file)* | `🆕 BUAT FILE BARU` | Impor SVG Bab 3 dari Figma via *New → Vector Asset* |
+| `app/src/main/res/raw/sfx_correct.wav`, `sfx_wrong.wav`, `sfx_victory.wav`, `sfx_collapse.wav` | `✅ SUDAH ADA` | 4 file audio bebas royalti sudah tersedia di `res/raw/` *(Husen cukup fokus ke 18 Vector SVG)* |
+
+#### 3. Zacky Alan *(Anggota 3 · `feat/room-database`)*
+| Posisi File Lengkap (dari Root Proyek) | Status | Keterangan |
+| :--- | :--- | :--- |
+| `app/src/main/java/com/example/codebloom/data/local/entity/UserEntity.kt` | `🆕 BUAT FILE BARU` | Tabel Room `users` (buat package `data.local.entity`) |
+| `app/src/main/java/com/example/codebloom/data/local/entity/ChapterProgressEntity.kt` | `🆕 BUAT FILE BARU` | Tabel Room `chapter_progress` |
+| `app/src/main/java/com/example/codebloom/data/local/entity/QuizHistoryEntity.kt` | `🆕 BUAT FILE BARU` | Tabel Room `quiz_history` |
+| `app/src/main/java/com/example/codebloom/data/local/UserDao.kt` | `🆕 BUAT FILE BARU` | Query akun & penambahan XP |
+| `app/src/main/java/com/example/codebloom/data/local/ProgressDao.kt` | `🆕 BUAT FILE BARU` | Query progres & unlock Bab 1–3 |
+| `app/src/main/java/com/example/codebloom/data/local/HistoryDao.kt` | `🆕 BUAT FILE BARU` | Query 5 riwayat kuis terakhir per akun |
+| `app/src/main/java/com/example/codebloom/data/local/AppDatabase.kt` | `🆕 BUAT FILE BARU` | Singleton Room Database (`codebloom_database.db`) |
+| `app/src/main/java/com/example/codebloom/data/model/QuestionModel.kt` | `🆕 BUAT FILE BARU` | Data class untuk parsing `assets/questions.json` |
+| `app/src/main/java/com/example/codebloom/utils/PasswordHasher.kt` | `🆕 BUAT FILE BARU` | Utilitas hash SHA-256 + salt (buat package `utils`) |
+| `app/src/main/java/com/example/codebloom/data/prefs/SessionManager.kt` | `✅ SUDAH ADA` | Cek saja; tidak perlu diubah kecuali ada tambahan key |
+| `app/src/main/java/com/example/codebloom/data/repository/AuthRepository.kt` | `✏️ UBAH FILE YANG SUDAH ADA` | Ganti penyimpanan sementara `SharedPreferences` di file ini menjadi Room `AppDatabase` (pertahankan nama method `register`, `login`, `logout`) |
+| `app/src/main/java/com/example/codebloom/data/repository/QuizRepository.kt` | `🆕 BUAT FILE BARU` | Loader `questions.json` + simpan hasil kuis ke Room |
+
+#### 4. Zahra *(Anggota 4 · `feat/home-map-profile`)*
+| Posisi File Lengkap (dari Root Proyek) | Status | Keterangan |
+| :--- | :--- | :--- |
+| `app/src/main/java/com/example/codebloom/ui/home/HomeFragment.kt` | `✏️ UBAH FILE YANG SUDAH ADA` | Ganti kode placeholder dengan logika Screen 03 (Beranda) lengkap |
+| `app/src/main/res/layout/fragment_home.xml` | `🆕 BUAT FILE BARU` | Layout XML Screen 03 (Beranda: sapaan, Hero Card, 3 statistik, 3 tema cepat) |
+| `app/src/main/java/com/example/codebloom/ui/home/ChapterMapFragment.kt` | `✏️ UBAH FILE YANG SUDAH ADA` | Ganti kode placeholder dengan logika Screen 04 (Peta Materi) |
+| `app/src/main/res/layout/fragment_chapter_map.xml` | `🆕 BUAT FILE BARU` | Layout XML Screen 04 (3 kartu bab dengan status terbuka/terkunci) |
+| `app/src/main/java/com/example/codebloom/ui/profile/ProfileFragment.kt` | `✏️ UBAH FILE YANG SUDAH ADA` | Ganti kode placeholder dengan logika Screen 06 (Profil, Riwayat Kuis, Switch Suara, Logout) |
+| `app/src/main/java/com/example/codebloom/ui/profile/HistoryAdapter.kt` | `🆕 BUAT FILE BARU` | Adapter `RecyclerView` untuk daftar Riwayat Kuis Terakhir |
+| `app/src/main/res/layout/fragment_profile.xml` | `🆕 BUAT FILE BARU` | Layout XML Screen 06 (Profil Akun tanpa leaderboard) |
+| `app/src/main/res/layout/item_history.xml` | `🆕 BUAT FILE BARU` | Layout XML 1 baris item Riwayat Kuis untuk `HistoryAdapter` |
+
+#### 5. Agnes *(Anggota 5 · `feat/quiz-engine`)*
+| Posisi File Lengkap (dari Root Proyek) | Status | Keterangan |
+| :--- | :--- | :--- |
+| `app/src/main/java/com/example/codebloom/ui/quiz/QuizViewModel.kt` | `🆕 BUAT FILE BARU` | StateFlow engine kuis (nyawa 3, XP, stage 1–5, status PLAYING/VICTORY/FAILED) |
+| `app/src/main/java/com/example/codebloom/ui/quiz/QuizFragment.kt` | `✏️ UBAH FILE YANG SUDAH ADA` | Ganti kode placeholder dengan logika gameplay kuis + opsi A/B/C/D |
+| `app/src/main/res/layout/fragment_quiz.xml` | `🆕 BUAT FILE BARU` | Layout XML Gameplay Kuis (header nyawa/XP, `BuilderStageView`, kartu kode gelap, 4 opsi) |
+| `app/src/main/java/com/example/codebloom/ui/quiz/VictoryFragment.kt` | `✏️ UBAH FILE YANG SUDAH ADA` | Ganti kode placeholder dengan Layar Victory dinamis Bab 1–3 |
+| `app/src/main/res/layout/fragment_victory.xml` | `🆕 BUAT FILE BARU` | Layout XML Layar Victory (lencana, +XP, tombol Lanjut Bab / Galeri) |
+| `app/src/main/java/com/example/codebloom/ui/quiz/FailedFragment.kt` | `✏️ UBAH FILE YANG SUDAH ADA` | Ganti kode placeholder dengan Layar Gagal & Kartu Evaluasi dinamis Bab 1–3 |
+| `app/src/main/res/layout/fragment_failed.xml` | `🆕 BUAT FILE BARU` | Layout XML Layar Gagal (objek runtuh/rusak/korslet, pembahasan soal terakhir, tombol Ulangi) |
+
+#### 6. Zazkia *(Anggota 6 · `feat/builder-gallery`)*
+| Posisi File Lengkap (dari Root Proyek) | Status | Keterangan |
+| :--- | :--- | :--- |
+| `app/src/main/java/com/example/codebloom/ui/builder/BuilderStageView.kt` | `🆕 BUAT FILE BARU` | Custom View animasi tumbuh/rakit tahap 1–5 + efek getar (buat package `ui.builder`) |
+| `app/src/main/java/com/example/codebloom/utils/SoundHapticHelper.kt` | `🆕 BUAT FILE BARU` | Pemutar `SoundPool` (`res/raw/`) & getaran `Vibrator` sesuai toggle `SessionManager` |
+| `app/src/main/AndroidManifest.xml` | `✏️ UBAH FILE YANG SUDAH ADA` | Tambahkan 1 baris `<uses-permission android:name="android.permission.VIBRATE" />` (koordinasi dengan Syafiq) |
+| `app/src/main/java/com/example/codebloom/ui/gallery/GalleryFragment.kt` | `✏️ UBAH FILE YANG SUDAH ADA` | Ganti kode placeholder dengan Screen 05 (Galeri Koleksi + 4 Filter Chip) |
+| `app/src/main/java/com/example/codebloom/ui/gallery/GalleryAdapter.kt` | `🆕 BUAT FILE BARU` | Adapter `RecyclerView` kartu koleksi objek (Bunga, Roket, Robot) |
+| `app/src/main/res/layout/fragment_gallery.xml` | `🆕 BUAT FILE BARU` | Layout XML Screen 05 (ChipGroup filter + RecyclerView Galeri) |
+| `app/src/main/res/layout/item_gallery_card.xml` | `🆕 BUAT FILE BARU` | Layout XML 1 kartu objek koleksi untuk `GalleryAdapter` |
+
+#### 7. Hairun *(Anggota 7 · `feat/question-bank-qa`)*
+| Posisi File Lengkap (dari Root Proyek) | Status | Keterangan |
+| :--- | :--- | :--- |
+| `app/src/main/assets/questions.json` | `🆕 BUAT FILE BARU` | Klik kanan `app/src/main` → *New → Folder → Assets Folder*, lalu buat `questions.json` (30–45 soal Bab 1–3) |
+| `docs/QA_REPORT.md` *(opsional)* | `🆕 BUAT FILE BARU` | Catatan hasil pengujian 9 poin Acceptance Criteria (Bagian 8) di Mode Pesawat & daftar bug |
 
 ---
 
@@ -443,14 +530,14 @@ Sebelum aplikasi dinyatakan siap untuk demo UAS, **seluruh poin berikut wajib lu
 ## 9. Panduan Teknis Cara Pembuatan (*Step-by-Step Implementation Guide*)
 
 ### Status Progres Pengerjaan Tim (Checklist Tahap 0–8)
-- [x] **Tahap 0 — Persiapan Proyek Android Studio & Gradle** *(AGP `9.3.3` Built-in Kotlin, KSP `2.3.14`, Room `2.8.5`, Navigation `2.8.9`, Gson `2.11.0`, ViewBinding aktif — `BUILD SUCCESSFUL`)*
-- [x] **Tahap 1 — Setup Warna, Tema Material 3, Navigasi 9 Fragment, MainActivity + Auto-Login, LoginFragment & RegisterFragment** *(Anggota 1 — Selesai & Teruji di Emulator, 3 Des 2026)*
-- [ ] **Tahap 2 — Ekspor 18 Vektor & 4 Audio dari Figma ke Android** *(Anggota 2 · `feat/assets-audio`)*
-- [ ] **Tahap 3 — Room Database, Entities, DAO, PasswordHasher & AuthRepository Room** *(Anggota 3 · `feat/room-database`)*
-- [ ] **Tahap 4 — Bank Soal `assets/questions.json` (30–45 Soal)** *(Anggota 7 · `feat/question-bank-qa`)*
-- [ ] **Tahap 5 — Layar Beranda, Peta Materi & Profil + Riwayat Kuis** *(Anggota 4 · `feat/home-map-profile`)*
-- [ ] **Tahap 6 — QuizViewModel, Engine Kuis, Victory & Failed Screens** *(Anggota 5 · `feat/quiz-engine`)*
-- [ ] **Tahap 7 — BuilderStageView Animasi, SoundHapticHelper & Galeri Koleksi** *(Anggota 6 · `feat/builder-gallery`)*
+- [x] **Tahap 0 — Persiapan Proyek Android Studio & Gradle** *(**Syafiq** · AGP `9.3.3` Built-in Kotlin, KSP `2.3.14`, Room `2.8.5`, Navigation `2.8.9`, Gson `2.11.0`, ViewBinding aktif — `BUILD SUCCESSFUL`)*
+- [x] **Tahap 1 — Setup Warna, Tema Material 3, Navigasi 9 Fragment, MainActivity + Auto-Login, LoginFragment & RegisterFragment** *(**Syafiq** · Anggota 1 — Selesai & Teruji di Emulator, 3 Des 2026)*
+- [ ] **Tahap 2 — Ekspor 18 Vektor dari Figma ke Android** *(**Husen** · Anggota 2 · `feat/assets-audio` — 4 file audio `res/raw/sfx_*.wav` sudah tersedia)*
+- [ ] **Tahap 3 — Room Database, Entities, DAO, PasswordHasher & AuthRepository Room** *(**Zacky Alan** · Anggota 3 · `feat/room-database`)*
+- [ ] **Tahap 4 — Bank Soal `assets/questions.json` (30–45 Soal)** *(**Hairun** · Anggota 7 · `feat/question-bank-qa`)*
+- [ ] **Tahap 5 — Layar Beranda, Peta Materi & Profil + Riwayat Kuis** *(**Zahra** · Anggota 4 · `feat/home-map-profile`)*
+- [ ] **Tahap 6 — QuizViewModel, Engine Kuis, Victory & Failed Screens** *(**Agnes** · Anggota 5 · `feat/quiz-engine`)*
+- [ ] **Tahap 7 — BuilderStageView Animasi, SoundHapticHelper & Galeri Koleksi** *(**Zazkia** · Anggota 6 · `feat/builder-gallery`)*
 - [ ] **Tahap 8 — Integrasi Penuh, QA Mode Pesawat & Build APK Demo UAS** *(Semua Anggota)*
 
 > [!NOTE]
@@ -473,7 +560,7 @@ Bagian ini disusun sebagai **buku resep praktis** agar setiap anggota tim (Anggo
 1. Buka **Android Studio** → klik **New Project** → pilih template **Empty Views Activity** → klik **Next**.
 2. Isi konfigurasi:
    - **Name:** `CodeBloom`
-   - **Package name:** `com.kelompok.codebloom`
+   - **Package name:** `com.example.codebloom`
    - **Language:** `Kotlin`
    - **Minimum SDK:** `API 24 ("Nougat"; Android 7.0)`
    - **Build configuration language:** `Kotlin DSL (build.gradle.kts)`
@@ -552,7 +639,7 @@ Lalu buka GitHub → buat **Pull Request** ke branch **`dev`** (bukan langsung k
 
 ---
 
-### 9.2 Tahap 1 — Setup Warna, Tema, Navigasi & Layar Auth (Anggota 1) ✅ SELESAI & TERUJI
+### 9.2 Tahap 1 — Setup Warna, Tema, Navigasi & Layar Auth (Anggota 1 · Syafiq) ✅ SELESAI & TERUJI
 
 - [x] **1. Salin seluruh token warna Figma** ke `res/values/colors.xml`:
 ```xml
@@ -595,7 +682,7 @@ Lalu buka GitHub → buat **Pull Request** ke branch **`dev`** (bukan langsung k
 
 ---
 
-### 9.3 Tahap 2 — Ekspor 18 Vektor & Audio dari Figma ke Android (Anggota 2)
+### 9.3 Tahap 2 — Ekspor 18 Vektor & Audio dari Figma ke Android (Anggota 2 · Husen)
 
 1. Buka [Figma CodeBloom](https://www.figma.com/design/EhVJFTWlf3QYI5iTpgM9GR/CodeBloom---Quiz-Coding-Builder--Android-UI-?node-id=0-1&p=f&t=bSD5DKg4iPVn4d3d-0), geser ke bagian bawah (**Design System**).
 2. Klik satu per satu varian di `Component/FlowerBuilder`, `Component/RocketBuilder`, dan `Component/RobotBuilder` → panel kanan bawah klik **Export → pilih SVG**.
@@ -607,15 +694,17 @@ Lalu buka GitHub → buat **Pull Request** ke branch **`dev`** (bukan langsung k
 | **Bab 2 (Roket)** | `ic_rocket_1_nozzle.xml` | `ic_rocket_2_body.xml` | `ic_rocket_3_fins.xml` | `ic_rocket_4_cone.xml` | `ic_rocket_5_launch.xml` | `ic_rocket_failed.xml` |
 | **Bab 3 (Robot)** | `ic_robot_1_legs.xml` | `ic_robot_2_torso.xml` | `ic_robot_3_arms.xml` | `ic_robot_4_head.xml` | `ic_robot_5_active.xml` | `ic_robot_failed.xml` |
 
-4. Buat folder `res/raw/` dan masukkan 4 file efek suara singkat (durasi `< 1,5 detik`, format `.ogg` atau `.wav` bebas royalti):
-   - `sfx_correct.ogg`
-   - `sfx_wrong.ogg`
-   - `sfx_victory.ogg`
-   - `sfx_collapse.ogg`
+4. **Aset Audio di `res/raw/` (✅ Sudah Disiapkan):**
+   Folder `app/src/main/res/raw/` sudah berisi 4 file suara `.wav` bebas royalti (`< 1,2 detik`):
+   - `sfx_correct.wav`
+   - `sfx_wrong.wav`
+   - `sfx_victory.wav`
+   - `sfx_collapse.wav`
+   *(Husen tidak perlu mencari SFX lagi—cukup fokus mengekspor 18 Vector Drawable di atas. Jika suatu saat ingin diganti, cukup timpa file dengan nama depan yang sama.)*
 
 ---
 
-### 9.4 Tahap 3 — Database Room, Keamanan Akun & Repository (Anggota 3)
+### 9.4 Tahap 3 — Database Room, Keamanan Akun & Repository (Anggota 3 · Zacky Alan)
 
 1. **Buat 3 Entity** di `data/local/entity/` sesuai ERD Bagian 5.3:
    - `UserEntity` (`@Entity(tableName = "users", indices = [Index(value = ["email"], unique = true)])`)
@@ -646,7 +735,7 @@ object PasswordHasher {
 
 ---
 
-### 9.5 Tahap 4 — Bank Soal JSON 30–45 Soal (Anggota 7)
+### 9.5 Tahap 4 — Bank Soal JSON 30–45 Soal (Anggota 7 · Hairun)
 
 1. Buat file `app/src/main/assets/questions.json`.
 2. Masukkan **12 soal inti dari desain Figma** terlebih dahulu (4 soal Bab 1, 4 soal Bab 2, 4 soal Bab 3 — teks persis seperti tabel di Bagian 4.5), lalu tambahkan minimal **6–11 soal tambahan per bab** hingga total **30–45 soal**.
@@ -659,7 +748,7 @@ object PasswordHasher {
 
 ---
 
-### 9.6 Tahap 5 — Layar Beranda, Peta Materi & Profil Akun (Anggota 4)
+### 9.6 Tahap 5 — Layar Beranda, Peta Materi & Profil Akun (Anggota 4 · Zahra)
 
 1. **`HomeFragment` (Screen 03):**
    - Ambil data user aktif & daftar `ChapterProgressEntity` dari Room menggunakan `lifecycleScope.launch`.
@@ -677,7 +766,7 @@ object PasswordHasher {
 
 ---
 
-### 9.7 Tahap 6 — Core Gameplay Engine, Victory & Gagal (Anggota 5)
+### 9.7 Tahap 6 — Core Gameplay Engine, Victory & Gagal (Anggota 5 · Agnes)
 
 1. **Buat `QuizViewModel.kt`** dengan `StateFlow<QuizUiState>` berisi:
    - `chapterNumber: Int`
@@ -704,7 +793,7 @@ object PasswordHasher {
 
 ---
 
-### 9.8 Tahap 7 — Animasi Progressive Builder, Audio/Haptik & Galeri (Anggota 6)
+### 9.8 Tahap 7 — Animasi Progressive Builder, Audio/Haptik & Galeri (Anggota 6 · Zazkia)
 
 1. **Buat `BuilderStageView.kt`** (bisa mewarisi `FrameLayout` dengan `ImageView` di tengah):
    - Sediakan method publik `setStage(chapter: Int, stage: Int, isFailed: Boolean = false)`:
@@ -724,9 +813,9 @@ object PasswordHasher {
 ### 9.9 Tahap 8 — Urutan Integrasi, Debugging & Build APK Demo UAS
 
 #### A. Urutan Merge Branch ke `dev` (Wajib diikuti agar bebas konflik)
-1. `feat/auth-ui` (bagian setup & nav_graph — Anggota 1) → merge pertama.
-2. `feat/assets-audio` (Anggota 2) & `feat/room-database` (Anggota 3) & `feat/question-bank-qa` (file `questions.json` — Anggota 7) → merge paralel.
-3. `feat/home-map-profile` (Anggota 4), `feat/quiz-engine` (Anggota 5), dan `feat/builder-gallery` (Anggota 6) → tarik `git pull origin dev`, sambungkan ke Room & aset, lalu merge ke `dev`.
+1. `feat/auth-ui` (setup & nav_graph — **1. Syafiq**) → ✅ sudah di-merge ke `dev`.
+2. `feat/assets-audio` (**2. Husen**) & `feat/room-database` (**3. Zacky Alan**) & `feat/question-bank-qa` (file `questions.json` — **7. Hairun**) → merge paralel.
+3. `feat/home-map-profile` (**4. Zahra**), `feat/quiz-engine` (**5. Agnes**), dan `feat/builder-gallery` (**6. Zazkia**) → tarik `git pull origin dev`, sambungkan ke Room & aset, lalu merge ke `dev`.
 
 #### B. Tips Debugging Cepat di Android Studio
 - **Cek isi Database Akun & Progres secara langsung:** jalankan aplikasi di Emulator/HP → buka menu bawah **App Inspection** → tab **Database Inspector** → lihat tabel `users`, `chapter_progress`, dan `quiz_history` berubah *real-time* saat Register, Victory, atau Gagal.
@@ -771,13 +860,13 @@ git checkout -b feat/<nama-branch-kamu>
 
 | Anggota | Branch Wajib | Yang Harus Disiapkan **SEBELUM** Mulai Ngoding | Yang Harus Dicek **SETELAH** Membuat Perubahan |
 | :--- | :--- | :--- | :--- |
-| **Anggota 1** | `feat/auth-ui` | Buat repo GitHub, invite 6 teman, buat project Android Studio, isi `build.gradle.kts`, `colors.xml`, `themes.xml`, push skeleton ke `main` & `dev`. | Pastikan Gradle Sync bersih, Bottom Nav tampil hanya di Beranda/Galeri/Profil, Login & Register tervalidasi, dan seluruh PR teman yang masuk ke `dev` tidak merusak build. |
-| **Anggota 2** | `feat/assets-audio` | Buka [Figma CodeBloom](https://www.figma.com/design/EhVJFTWlf3QYI5iTpgM9GR/CodeBloom---Quiz-Coding-Builder--Android-UI-?node-id=0-1&p=f&t=bSD5DKg4iPVn4d3d-0), siapkan folder export SVG lokal & 4 file suara `.ogg`. | Pastikan ke-18 file `.xml` di `res/drawable/` dan 4 file di `res/raw/` **persis** mengikuti tabel penamaan Bagian 9.3, tidak ada error *vector path* saat `Build Project`, lalu PR ke `dev` agar Anggota 5 & 6 bisa langsung `pull`. |
-| **Anggota 3** | `feat/room-database` | `git pull origin dev`, pastikan plugin `ksp` & dependensi Room aktif di `build.gradle.kts`. | Cek proyek berhasil di-compile (`Build → Rebuild Project`), pastikan `AppDatabase_Impl` ter-generate tanpa error KSP, uji Register → Login → cek tabel muncul di **Database Inspector**, lalu PR ke `dev` secepatnya. |
-| **Anggota 4** | `feat/home-map-profile` | `git pull origin dev` **setelah** Anggota 1 & Anggota 3 merge ke `dev` (supaya `nav_graph`, `colors.xml`, dan `AppDatabase` sudah ada). | Uji layar Beranda, Peta Materi (status terbuka/terkunci), Profil (Riwayat Kuis tampil, switch Suara/Haptic menyimpan state, Logout kembali ke Login dan tombol Back tidak balik ke Beranda). |
-| **Anggota 5** | `feat/quiz-engine` | `git pull origin dev` **setelah** Anggota 3 (Room) & Anggota 7 (`questions.json`) merge ke `dev`. | Uji jawab benar 4x sampai masuk `VictoryFragment` (+500 XP & Bab berikutnya terbuka), uji jawab salah 3x sampai masuk `FailedFragment` (evaluasi soal terakhir tampil benar & tombol Ulangi reset nyawa ke 3). |
-| **Anggota 6** | `feat/builder-gallery` | `git pull origin dev` **setelah** Anggota 2 (18 vektor + 4 audio) & Anggota 3 (Room) merge ke `dev`. | Uji animasi `BuilderStageView` pada Bab 1, 2, dan 3 (Tahap 1–5 + Gagal + Shake), uji suara & getar mematuhi switch di Profil, dan uji 4 filter chip di `GalleryFragment` (`Semua`, `Selesai`, `Proses`, `Terkunci`). |
-| **Anggota 7** | `feat/question-bank-qa` | `git pull origin dev`, buka folder `app/src/main/assets/` (buat folder `assets` jika belum ada). | Validasi `questions.json` bebas koma berlebih/syntax error, cek semua 30–45 soal ter-load di aplikasi tanpa terpotong, jalankan seluruh 9 item Checklist QA Bagian 8 di Mode Pesawat. |
+| **1. Syafiq** *(Anggota 1)* | `feat/auth-ui` | Buat repo GitHub, invite 6 teman, buat project Android Studio, isi `build.gradle.kts`, `colors.xml`, `themes.xml`, push skeleton ke `main` & `dev`. *(✅ Sudah selesai)* | Pastikan Gradle Sync bersih, Bottom Nav tampil hanya di Beranda/Galeri/Profil, Login & Register tervalidasi, dan seluruh PR teman yang masuk ke `dev` tidak merusak build. |
+| **2. Husen** *(Anggota 2)* | `feat/assets-audio` | `git pull origin dev`, buka [Figma CodeBloom](https://www.figma.com/design/EhVJFTWlf3QYI5iTpgM9GR/CodeBloom---Quiz-Coding-Builder--Android-UI-?node-id=0-1&p=f&t=bSD5DKg4iPVn4d3d-0), siapkan folder export SVG lokal *(4 file audio `res/raw/sfx_*.wav` sudah disediakan di repo)*. Cek posisi folder di Bagian 7.3. | Pastikan ke-18 file `.xml` di `app/src/main/res/drawable/` **persis** mengikuti tabel penamaan Bagian 9.3, tidak ada error *vector path* saat `Build Project`, lalu PR ke `dev` agar Agnes & Zazkia bisa langsung `pull`. |
+| **3. Zacky Alan** *(Anggota 3)* | `feat/room-database` | `git pull origin dev`, pastikan plugin `ksp` & dependensi Room aktif di `app/build.gradle.kts`. Cek daftar posisi file di Bagian 7.3. | Cek proyek berhasil di-compile (`Build → Rebuild Project`), pastikan `AppDatabase_Impl` ter-generate tanpa error KSP, uji Register → Login → cek tabel muncul di **Database Inspector**, lalu PR ke `dev` secepatnya. |
+| **4. Zahra** *(Anggota 4)* | `feat/home-map-profile` | `git pull origin dev` **setelah** Syafiq & Zacky Alan merge ke `dev` (supaya `nav_graph`, `colors.xml`, dan `AppDatabase` sudah ada). Ubah file placeholder sesuai Bagian 7.3. | Uji layar Beranda, Peta Materi (status terbuka/terkunci), Profil (Riwayat Kuis tampil, switch Suara/Haptic menyimpan state, Logout kembali ke Login dan tombol Back tidak balik ke Beranda). |
+| **5. Agnes** *(Anggota 5)* | `feat/quiz-engine` | `git pull origin dev` **setelah** Zacky Alan (Room) & Hairun (`questions.json`) merge ke `dev`. Ubah file placeholder & buat `QuizViewModel.kt` sesuai Bagian 7.3. | Uji jawab benar 4x sampai masuk `VictoryFragment` (+500 XP & Bab berikutnya terbuka), uji jawab salah 3x sampai masuk `FailedFragment` (evaluasi soal terakhir tampil benar & tombol Ulangi reset nyawa ke 3). |
+| **6. Zazkia** *(Anggota 6)* | `feat/builder-gallery` | `git pull origin dev` **setelah** Husen (18 vektor + 4 audio) & Zacky Alan (Room) merge ke `dev`. Buat `BuilderStageView` & ubah `GalleryFragment` sesuai Bagian 7.3. | Uji animasi `BuilderStageView` pada Bab 1, 2, dan 3 (Tahap 1–5 + Gagal + Shake), uji suara & getar mematuhi switch di Profil, dan uji 4 filter chip di `GalleryFragment` (`Semua`, `Selesai`, `Proses`, `Terkunci`). |
+| **7. Hairun** *(Anggota 7)* | `feat/question-bank-qa` | `git pull origin dev`, buat folder `app/src/main/assets/` jika belum ada, lalu buat `questions.json` sesuai Bagian 7.3. | Validasi `questions.json` bebas koma berlebih/syntax error, cek semua 30–45 soal ter-load di aplikasi tanpa terpotong, jalankan seluruh 9 item Checklist QA Bagian 8 di Mode Pesawat. |
 
 ### 10.3 Prosedur Wajib **SETELAH** Membuat Perubahan (*Post-Change SOP*)
 
@@ -894,13 +983,13 @@ git pull origin main
 
 ## 11. Blueprint Kode per File (*Code Reference Siap Pakai*)
 
-Seluruh kode di bawah ini menggunakan **1 kontrak package (`com.kelompok.codebloom`)**, nama class, nama method, dan ID yang saling terhubung antar 7 anggota sehingga ketika di-merge ke `dev` langsung cocok satu sama lain.
+Seluruh kode di bawah ini menggunakan **1 kontrak package (`com.example.codebloom`)**, nama class, nama method, dan ID yang saling terhubung antar 7 anggota sehingga ketika di-merge ke `dev` langsung cocok satu sama lain.
 
 ---
 
-### 11.1 Kode Milik Anggota 1 — Navigasi, MainActivity & Auth
+### 11.1 Kode Milik Anggota 1 (Syafiq) — Navigasi, MainActivity & Auth ✅ SUDAH DIIMPLEMENTASIKAN
 
-#### File 1: `app/src/main/res/menu/bottom_nav_menu.xml`
+#### File 1: `app/src/main/res/menu/bottom_nav_menu.xml` *(✅ Sudah ada di repo)*
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
@@ -966,54 +1055,54 @@ Seluruh kode di bawah ini menggunakan **1 kontrak package (`com.kelompok.codeblo
 
     <fragment
         android:id="@+id/loginFragment"
-        android:name="com.kelompok.codebloom.ui.auth.LoginFragment"
+        android:name="com.example.codebloom.ui.auth.LoginFragment"
         android:label="Login" />
 
     <fragment
         android:id="@+id/registerFragment"
-        android:name="com.kelompok.codebloom.ui.auth.RegisterFragment"
+        android:name="com.example.codebloom.ui.auth.RegisterFragment"
         android:label="Daftar Akun" />
 
     <fragment
         android:id="@+id/homeFragment"
-        android:name="com.kelompok.codebloom.ui.home.HomeFragment"
+        android:name="com.example.codebloom.ui.home.HomeFragment"
         android:label="Beranda" />
 
     <fragment
         android:id="@+id/chapterMapFragment"
-        android:name="com.kelompok.codebloom.ui.home.ChapterMapFragment"
+        android:name="com.example.codebloom.ui.home.ChapterMapFragment"
         android:label="Peta Materi" />
 
     <fragment
         android:id="@+id/galleryFragment"
-        android:name="com.kelompok.codebloom.ui.gallery.GalleryFragment"
+        android:name="com.example.codebloom.ui.gallery.GalleryFragment"
         android:label="Galeri" />
 
     <fragment
         android:id="@+id/profileFragment"
-        android:name="com.kelompok.codebloom.ui.profile.ProfileFragment"
+        android:name="com.example.codebloom.ui.profile.ProfileFragment"
         android:label="Profil" />
 
     <fragment
         android:id="@+id/quizFragment"
-        android:name="com.kelompok.codebloom.ui.quiz.QuizFragment"
+        android:name="com.example.codebloom.ui.quiz.QuizFragment"
         android:label="Kuis" />
 
     <fragment
         android:id="@+id/victoryFragment"
-        android:name="com.kelompok.codebloom.ui.quiz.VictoryFragment"
+        android:name="com.example.codebloom.ui.quiz.VictoryFragment"
         android:label="Victory" />
 
     <fragment
         android:id="@+id/failedFragment"
-        android:name="com.kelompok.codebloom.ui.quiz.FailedFragment"
+        android:name="com.example.codebloom.ui.quiz.FailedFragment"
         android:label="Gagal" />
 </navigation>
 ```
 
 #### File 4: `app/src/main/java/com/kelompok/codebloom/MainActivity.kt`
 ```kotlin
-package com.kelompok.codebloom
+package com.example.codebloom
 
 import android.os.Bundle
 import android.view.View
@@ -1021,8 +1110,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.NavOptions
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
-import com.kelompok.codebloom.data.prefs.SessionManager
-import com.kelompok.codebloom.databinding.ActivityMainBinding
+import com.example.codebloom.data.prefs.SessionManager
+import com.example.codebloom.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
 
@@ -1058,7 +1147,7 @@ class MainActivity : AppCompatActivity() {
 
 #### File 5: `app/src/main/java/com/kelompok/codebloom/ui/auth/LoginFragment.kt`
 ```kotlin
-package com.kelompok.codebloom.ui.auth
+package com.example.codebloom.ui.auth
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -1069,9 +1158,9 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavOptions
 import androidx.navigation.fragment.findNavController
-import com.kelompok.codebloom.R
-import com.kelompok.codebloom.data.repository.AuthRepository
-import com.kelompok.codebloom.databinding.FragmentLoginBinding
+import com.example.codebloom.R
+import com.example.codebloom.data.repository.AuthRepository
+import com.example.codebloom.databinding.FragmentLoginBinding
 import kotlinx.coroutines.launch
 
 class LoginFragment : Fragment() {
@@ -1125,7 +1214,7 @@ class LoginFragment : Fragment() {
 
 #### File 6: `app/src/main/java/com/kelompok/codebloom/ui/auth/RegisterFragment.kt`
 ```kotlin
-package com.kelompok.codebloom.ui.auth
+package com.example.codebloom.ui.auth
 
 import android.os.Bundle
 import android.util.Patterns
@@ -1138,9 +1227,9 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavOptions
 import androidx.navigation.fragment.findNavController
-import com.kelompok.codebloom.R
-import com.kelompok.codebloom.data.repository.AuthRepository
-import com.kelompok.codebloom.databinding.FragmentRegisterBinding
+import com.example.codebloom.R
+import com.example.codebloom.data.repository.AuthRepository
+import com.example.codebloom.databinding.FragmentRegisterBinding
 import kotlinx.coroutines.launch
 
 class RegisterFragment : Fragment() {
@@ -1205,11 +1294,11 @@ class RegisterFragment : Fragment() {
 
 ---
 
-### 11.2 Kode Milik Anggota 3 — Room Database, Session & Repository
+### 11.2 Kode Milik Anggota 3 (Zacky Alan) — Room Database, Session & Repository
 
-#### File 1: `data/local/entity/UserEntity.kt`
+#### File 1: `app/src/main/java/com/example/codebloom/data/local/entity/UserEntity.kt` *(🆕 BUAT FILE BARU)*
 ```kotlin
-package com.kelompok.codebloom.data.local.entity
+package com.example.codebloom.data.local.entity
 
 import androidx.room.Entity
 import androidx.room.Index
@@ -1231,9 +1320,9 @@ data class UserEntity(
 )
 ```
 
-#### File 2: `data/local/entity/ChapterProgressEntity.kt`
+#### File 2: `app/src/main/java/com/example/codebloom/data/local/entity/ChapterProgressEntity.kt` *(🆕 BUAT FILE BARU)*
 ```kotlin
-package com.kelompok.codebloom.data.local.entity
+package com.example.codebloom.data.local.entity
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
@@ -1252,9 +1341,9 @@ data class ChapterProgressEntity(
 )
 ```
 
-#### File 3: `data/local/entity/QuizHistoryEntity.kt`
+#### File 3: `app/src/main/java/com/example/codebloom/data/local/entity/QuizHistoryEntity.kt` *(🆕 BUAT FILE BARU)*
 ```kotlin
-package com.kelompok.codebloom.data.local.entity
+package com.example.codebloom.data.local.entity
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
@@ -1273,12 +1362,12 @@ data class QuizHistoryEntity(
 )
 ```
 
-#### File 4: `data/local/UserDao.kt`, `ProgressDao.kt`, & `HistoryDao.kt`
+#### File 4: `app/src/main/java/com/example/codebloom/data/local/UserDao.kt`, `ProgressDao.kt`, & `HistoryDao.kt` *(🆕 BUAT 3 FILE BARU di `data/local/`)*
 ```kotlin
-package com.kelompok.codebloom.data.local
+package com.example.codebloom.data.local
 
 import androidx.room.*
-import com.kelompok.codebloom.data.local.entity.*
+import com.example.codebloom.data.local.entity.*
 
 @Dao
 interface UserDao {
@@ -1323,15 +1412,15 @@ interface HistoryDao {
 }
 ```
 
-#### File 5: `data/local/AppDatabase.kt`
+#### File 5: `app/src/main/java/com/example/codebloom/data/local/AppDatabase.kt` *(🆕 BUAT FILE BARU)*
 ```kotlin
-package com.kelompok.codebloom.data.local
+package com.example.codebloom.data.local
 
 import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import com.kelompok.codebloom.data.local.entity.*
+import com.example.codebloom.data.local.entity.*
 
 @Database(
     entities = [UserEntity::class, ChapterProgressEntity::class, QuizHistoryEntity::class],
@@ -1358,9 +1447,9 @@ abstract class AppDatabase : RoomDatabase() {
 }
 ```
 
-#### File 6: `data/model/QuestionModel.kt` & `data/prefs/SessionManager.kt`
+#### File 6: `app/src/main/java/com/example/codebloom/data/model/QuestionModel.kt` *(🆕 BUAT FILE BARU)* & `app/src/main/java/com/example/codebloom/data/prefs/SessionManager.kt` *(✅ SUDAH ADA di repo)*
 ```kotlin
-package com.kelompok.codebloom.data.model
+package com.example.codebloom.data.model
 
 data class QuestionModel(
     val id: String,
@@ -1375,7 +1464,7 @@ data class QuestionModel(
 )
 ```
 ```kotlin
-package com.kelompok.codebloom.data.prefs
+package com.example.codebloom.data.prefs
 
 import android.content.Context
 
@@ -1392,16 +1481,16 @@ class SessionManager(context: Context) {
 }
 ```
 
-#### File 7: `data/repository/AuthRepository.kt` & `data/repository/QuizRepository.kt`
+#### File 7: `app/src/main/java/com/example/codebloom/data/repository/AuthRepository.kt` *(✏️ UBAH FILE YANG SUDAH ADA)* & `app/src/main/java/com/example/codebloom/data/repository/QuizRepository.kt` *(🆕 BUAT FILE BARU)*
 ```kotlin
-package com.kelompok.codebloom.data.repository
+package com.example.codebloom.data.repository
 
 import android.content.Context
-import com.kelompok.codebloom.data.local.AppDatabase
-import com.kelompok.codebloom.data.local.entity.ChapterProgressEntity
-import com.kelompok.codebloom.data.local.entity.UserEntity
-import com.kelompok.codebloom.data.prefs.SessionManager
-import com.kelompok.codebloom.utils.PasswordHasher
+import com.example.codebloom.data.local.AppDatabase
+import com.example.codebloom.data.local.entity.ChapterProgressEntity
+import com.example.codebloom.data.local.entity.UserEntity
+import com.example.codebloom.data.prefs.SessionManager
+import com.example.codebloom.utils.PasswordHasher
 
 class AuthRepository(context: Context) {
     private val db = AppDatabase.getInstance(context)
@@ -1448,14 +1537,14 @@ class AuthRepository(context: Context) {
 }
 ```
 ```kotlin
-package com.kelompok.codebloom.data.repository
+package com.example.codebloom.data.repository
 
 import android.content.Context
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
-import com.kelompok.codebloom.data.local.AppDatabase
-import com.kelompok.codebloom.data.local.entity.QuizHistoryEntity
-import com.kelompok.codebloom.data.model.QuestionModel
+import com.example.codebloom.data.local.AppDatabase
+import com.example.codebloom.data.local.entity.QuizHistoryEntity
+import com.example.codebloom.data.model.QuestionModel
 
 class QuizRepository(private val context: Context) {
     private val db = AppDatabase.getInstance(context)
@@ -1524,11 +1613,13 @@ class QuizRepository(private val context: Context) {
 
 ---
 
-### 11.3 Kode Milik Anggota 4 — Beranda, Peta Materi & Profil
+### 11.3 Kode Milik Anggota 4 (Zahra) — Beranda, Peta Materi & Profil
 
-#### File 1: `ui/home/HomeFragment.kt`
+> **Layout XML yang perlu dibuat baru oleh Zahra** di folder `app/src/main/res/layout/`: `fragment_home.xml`, `fragment_chapter_map.xml`, `fragment_profile.xml`, dan `item_history.xml`.
+
+#### File 1: `app/src/main/java/com/example/codebloom/ui/home/HomeFragment.kt` *(✏️ UBAH FILE PLACEHOLDER YANG SUDAH ADA)*
 ```kotlin
-package com.kelompok.codebloom.ui.home
+package com.example.codebloom.ui.home
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -1538,10 +1629,10 @@ import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
-import com.kelompok.codebloom.R
-import com.kelompok.codebloom.data.local.AppDatabase
-import com.kelompok.codebloom.data.prefs.SessionManager
-import com.kelompok.codebloom.databinding.FragmentHomeBinding
+import com.example.codebloom.R
+import com.example.codebloom.data.local.AppDatabase
+import com.example.codebloom.data.prefs.SessionManager
+import com.example.codebloom.databinding.FragmentHomeBinding
 import kotlinx.coroutines.launch
 
 class HomeFragment : Fragment() {
@@ -1599,9 +1690,9 @@ class HomeFragment : Fragment() {
 }
 ```
 
-#### File 2: `ui/home/ChapterMapFragment.kt`
+#### File 2: `app/src/main/java/com/example/codebloom/ui/home/ChapterMapFragment.kt` *(✏️ UBAH FILE PLACEHOLDER YANG SUDAH ADA)*
 ```kotlin
-package com.kelompok.codebloom.ui.home
+package com.example.codebloom.ui.home
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -1612,10 +1703,10 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.snackbar.Snackbar
-import com.kelompok.codebloom.R
-import com.kelompok.codebloom.data.local.AppDatabase
-import com.kelompok.codebloom.data.prefs.SessionManager
-import com.kelompok.codebloom.databinding.FragmentChapterMapBinding
+import com.example.codebloom.R
+import com.example.codebloom.data.local.AppDatabase
+import com.example.codebloom.data.prefs.SessionManager
+import com.example.codebloom.databinding.FragmentChapterMapBinding
 import kotlinx.coroutines.launch
 
 class ChapterMapFragment : Fragment() {
@@ -1662,9 +1753,9 @@ class ChapterMapFragment : Fragment() {
 }
 ```
 
-#### File 3: `ui/profile/ProfileFragment.kt` & `HistoryAdapter.kt`
+#### File 3: `app/src/main/java/com/example/codebloom/ui/profile/ProfileFragment.kt` *(✏️ UBAH FILE PLACEHOLDER YANG SUDAH ADA)* & `app/src/main/java/com/example/codebloom/ui/profile/HistoryAdapter.kt` *(🆕 BUAT FILE BARU)*
 ```kotlin
-package com.kelompok.codebloom.ui.profile
+package com.example.codebloom.ui.profile
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -1675,11 +1766,11 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavOptions
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.kelompok.codebloom.R
-import com.kelompok.codebloom.data.local.AppDatabase
-import com.kelompok.codebloom.data.prefs.SessionManager
-import com.kelompok.codebloom.data.repository.AuthRepository
-import com.kelompok.codebloom.databinding.FragmentProfileBinding
+import com.example.codebloom.R
+import com.example.codebloom.data.local.AppDatabase
+import com.example.codebloom.data.prefs.SessionManager
+import com.example.codebloom.data.repository.AuthRepository
+import com.example.codebloom.databinding.FragmentProfileBinding
 import kotlinx.coroutines.launch
 
 class ProfileFragment : Fragment() {
@@ -1741,13 +1832,13 @@ class ProfileFragment : Fragment() {
 }
 ```
 ```kotlin
-package com.kelompok.codebloom.ui.profile
+package com.example.codebloom.ui.profile
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.kelompok.codebloom.data.local.entity.QuizHistoryEntity
-import com.kelompok.codebloom.databinding.ItemQuizHistoryBinding
+import com.example.codebloom.data.local.entity.QuizHistoryEntity
+import com.example.codebloom.databinding.ItemQuizHistoryBinding
 
 class HistoryAdapter(private val items: List<QuizHistoryEntity>) :
     RecyclerView.Adapter<HistoryAdapter.VH>() {
@@ -1772,14 +1863,16 @@ class HistoryAdapter(private val items: List<QuizHistoryEntity>) :
 
 ---
 
-### 11.4 Kode Milik Anggota 5 — QuizViewModel, Gameplay, Victory & Gagal
+### 11.4 Kode Milik Anggota 5 (Agnes) — QuizViewModel, Gameplay, Victory & Gagal
 
-#### File 1: `ui/quiz/QuizViewModel.kt`
+> **Layout XML yang perlu dibuat baru oleh Agnes** di folder `app/src/main/res/layout/`: `fragment_quiz.xml`, `fragment_victory.xml`, dan `fragment_failed.xml`.
+
+#### File 1: `app/src/main/java/com/example/codebloom/ui/quiz/QuizViewModel.kt` *(🆕 BUAT FILE BARU)*
 ```kotlin
-package com.kelompok.codebloom.ui.quiz
+package com.example.codebloom.ui.quiz
 
 import androidx.lifecycle.ViewModel
-import com.kelompok.codebloom.data.model.QuestionModel
+import com.example.codebloom.data.model.QuestionModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
@@ -1864,9 +1957,9 @@ class QuizViewModel : ViewModel() {
 }
 ```
 
-#### File 2: `ui/quiz/QuizFragment.kt`
+#### File 2: `app/src/main/java/com/example/codebloom/ui/quiz/QuizFragment.kt` *(✏️ UBAH FILE PLACEHOLDER YANG SUDAH ADA)*
 ```kotlin
-package com.kelompok.codebloom.ui.quiz
+package com.example.codebloom.ui.quiz
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -1879,11 +1972,11 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.google.gson.Gson
-import com.kelompok.codebloom.R
-import com.kelompok.codebloom.data.prefs.SessionManager
-import com.kelompok.codebloom.data.repository.QuizRepository
-import com.kelompok.codebloom.databinding.FragmentQuizBinding
-import com.kelompok.codebloom.utils.SoundHapticHelper
+import com.example.codebloom.R
+import com.example.codebloom.data.prefs.SessionManager
+import com.example.codebloom.data.repository.QuizRepository
+import com.example.codebloom.databinding.FragmentQuizBinding
+import com.example.codebloom.utils.SoundHapticHelper
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -2012,9 +2105,9 @@ class QuizFragment : Fragment() {
 }
 ```
 
-#### File 3: `ui/quiz/VictoryFragment.kt` & `FailedFragment.kt`
+#### File 3: `app/src/main/java/com/example/codebloom/ui/quiz/VictoryFragment.kt` & `FailedFragment.kt` *(✏️ UBAH 2 FILE PLACEHOLDER YANG SUDAH ADA di `ui/quiz/`)*
 ```kotlin
-package com.kelompok.codebloom.ui.quiz
+package com.example.codebloom.ui.quiz
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -2023,8 +2116,8 @@ import android.view.ViewGroup
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
-import com.kelompok.codebloom.R
-import com.kelompok.codebloom.databinding.FragmentVictoryBinding
+import com.example.codebloom.R
+import com.example.codebloom.databinding.FragmentVictoryBinding
 
 class VictoryFragment : Fragment() {
     private var _binding: FragmentVictoryBinding? = null
@@ -2072,7 +2165,7 @@ class VictoryFragment : Fragment() {
 }
 ```
 ```kotlin
-package com.kelompok.codebloom.ui.quiz
+package com.example.codebloom.ui.quiz
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -2082,9 +2175,9 @@ import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.google.gson.Gson
-import com.kelompok.codebloom.R
-import com.kelompok.codebloom.data.model.QuestionModel
-import com.kelompok.codebloom.databinding.FragmentFailedBinding
+import com.example.codebloom.R
+import com.example.codebloom.data.model.QuestionModel
+import com.example.codebloom.databinding.FragmentFailedBinding
 
 class FailedFragment : Fragment() {
     private var _binding: FragmentFailedBinding? = null
@@ -2133,11 +2226,13 @@ class FailedFragment : Fragment() {
 
 ---
 
-### 11.5 Kode Milik Anggota 6 — BuilderStageView, SoundHapticHelper & Galeri
+### 11.5 Kode Milik Anggota 6 (Zazkia) — BuilderStageView, SoundHapticHelper & Galeri
 
-#### File 1: `ui/builder/BuilderStageView.kt`
+> **Layout XML yang perlu dibuat baru oleh Zazkia** di folder `app/src/main/res/layout/`: `fragment_gallery.xml` dan `item_gallery_card.xml`.
+
+#### File 1: `app/src/main/java/com/example/codebloom/ui/builder/BuilderStageView.kt` *(🆕 BUAT PACKAGE `ui.builder` & FILE BARU)*
 ```kotlin
-package com.kelompok.codebloom.ui.builder
+package com.example.codebloom.ui.builder
 
 import android.animation.ObjectAnimator
 import android.content.Context
@@ -2146,7 +2241,7 @@ import android.view.Gravity
 import android.view.animation.OvershootInterpolator
 import android.widget.FrameLayout
 import android.widget.ImageView
-import com.kelompok.codebloom.R
+import com.example.codebloom.R
 
 class BuilderStageView @JvmOverloads constructor(
     context: Context,
@@ -2220,11 +2315,11 @@ class BuilderStageView @JvmOverloads constructor(
 }
 ```
 
-#### File 2: `utils/SoundHapticHelper.kt`
+#### File 2: `app/src/main/java/com/example/codebloom/utils/SoundHapticHelper.kt` *(🆕 BUAT FILE BARU)*
 > [!NOTE]
 > Tambahkan `<uses-permission android:name="android.permission.VIBRATE" />` di `AndroidManifest.xml` (cukup sekali oleh Anggota 1 atau Anggota 6) agar fitur getaran tidak error.
 ```kotlin
-package com.kelompok.codebloom.utils
+package com.example.codebloom.utils
 
 import android.content.Context
 import android.media.AudioAttributes
@@ -2233,8 +2328,8 @@ import android.os.Build
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
-import com.kelompok.codebloom.R
-import com.kelompok.codebloom.data.prefs.SessionManager
+import com.example.codebloom.R
+import com.example.codebloom.data.prefs.SessionManager
 
 class SoundHapticHelper(private val context: Context) {
     private val session = SessionManager(context)
@@ -2280,9 +2375,9 @@ class SoundHapticHelper(private val context: Context) {
 }
 ```
 
-#### File 3: `ui/gallery/GalleryFragment.kt` & `GalleryAdapter.kt`
+#### File 3: `app/src/main/java/com/example/codebloom/ui/gallery/GalleryFragment.kt` *(✏️ UBAH FILE PLACEHOLDER YANG SUDAH ADA)* & `app/src/main/java/com/example/codebloom/ui/gallery/GalleryAdapter.kt` *(🆕 BUAT FILE BARU)*
 ```kotlin
-package com.kelompok.codebloom.ui.gallery
+package com.example.codebloom.ui.gallery
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -2294,11 +2389,11 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.snackbar.Snackbar
-import com.kelompok.codebloom.R
-import com.kelompok.codebloom.data.local.AppDatabase
-import com.kelompok.codebloom.data.local.entity.ChapterProgressEntity
-import com.kelompok.codebloom.data.prefs.SessionManager
-import com.kelompok.codebloom.databinding.FragmentGalleryBinding
+import com.example.codebloom.R
+import com.example.codebloom.data.local.AppDatabase
+import com.example.codebloom.data.local.entity.ChapterProgressEntity
+import com.example.codebloom.data.prefs.SessionManager
+import com.example.codebloom.databinding.FragmentGalleryBinding
 import kotlinx.coroutines.launch
 
 class GalleryFragment : Fragment() {
@@ -2359,15 +2454,15 @@ class GalleryFragment : Fragment() {
 }
 ```
 ```kotlin
-package com.kelompok.codebloom.ui.gallery
+package com.example.codebloom.ui.gallery
 
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.kelompok.codebloom.data.local.entity.ChapterProgressEntity
-import com.kelompok.codebloom.databinding.ItemGalleryCardBinding
-import com.kelompok.codebloom.ui.builder.BuilderStageView
+import com.example.codebloom.data.local.entity.ChapterProgressEntity
+import com.example.codebloom.databinding.ItemGalleryCardBinding
+import com.example.codebloom.ui.builder.BuilderStageView
 
 class GalleryAdapter(
     private val items: List<ChapterProgressEntity>,
@@ -2405,7 +2500,7 @@ class GalleryAdapter(
 
 ---
 
-### 11.6 Kode Milik Anggota 7 — File Awal `app/src/main/assets/questions.json`
+### 11.6 Kode Milik Anggota 7 (Hairun) — File Awal `app/src/main/assets/questions.json` *(🆕 BUAT FOLDER `assets` & FILE BARU)*
 
 Salin 12 soal inti berikut sebagai dasar (sinkron 100% dengan Figma), lalu Anggota 7 tinggal melanjutkan penambahan hingga 10–15 soal per bab (total 30–45 soal):
 
