@@ -6,7 +6,7 @@
 > - **Nama Aplikasi:** CodeBloom — Quiz Coding Builder
 > - **Platform Target:** Android (Android Studio · Kotlin · Material Design 3 · Min SDK 24 / Android 7.0)
 > - **Desain & Prototype Figma:** [CodeBloom — Quiz Coding Builder (Android UI · 24 Layar Interaktif)](https://www.figma.com/design/EhVJFTWlf3QYI5iTpgM9GR/CodeBloom---Quiz-Coding-Builder--Android-UI-?node-id=0-1&p=f&t=bSD5DKg4iPVn4d3d-0)
-> - **Status Dokumen:** Final v1.2 (Sinkron 100% dengan Figma 24 Layar + Panduan Step-by-Step + SOP Tim + Blueprint Kode per File)
+> - **Status Dokumen:** Final v1.4 (Updated 3 Des 2026 — Tahap 0 & Tahap 1 Anggota 1 Selesai & Teruji + Panduan PR & Merge GitHub + Blueprint Kode per File)
 
 ---
 
@@ -385,21 +385,34 @@ erDiagram
 
 Pembagian kerja berikut **sinkron dengan kartu pembagian tim di Figma** agar seluruh 7 anggota memiliki porsi yang adil, jelas batas modulnya, dan minim konflik Git:
 
-| Anggota | Peran Utama | Cakupan Layar & Modul | Deliverable Utama |
-| :--- | :--- | :--- | :--- |
-| **Anggota 1** | Lead Setup & Auth UI | Setup Repo, Gradle, Theme/Colors, Navigasi Utama, Splash, **Screen 01 (Login)** & **Screen 02 (Daftar)** | Skeleton proyek, navigasi Bottom Nav & Auth Graph, UI Login & Register dengan validasi form |
-| **Anggota 2** | UI/UX & Asset Specialist | Pemeliharaan Figma, ekspor seluruh **18 Vector Drawable** (6 tahap Bunga, 6 tahap Roket, 6 tahap Robot), ikon UI, dan aset audio (`res/raw/`) | Paket lengkap `.xml` Vector Drawable rapi + file audio `sfx_*` + panduan aset |
-| **Anggota 3** | Data, Auth & Database | `AppDatabase` (Room), `UserEntity`, `ChapterProgressEntity`, `QuizHistoryEntity`, `PasswordHasher`, `SessionManager`, `AuthRepository`, `QuizRepository` | Database berjalan penuh, auto-login, penyimpanan progres & riwayat kuis per akun |
-| **Anggota 4** | Home, Peta & Profil UI | **Screen 03 (Beranda)**, **Screen 04 (Peta Materi)**, **Screen 06 (Profil Akun & Riwayat Kuis + Toggle Suara/Haptic + Logout)** | 3 halaman utama terhubung langsung ke Room DB & SessionManager |
-| **Anggota 5** | Core Gameplay & Logic | `QuizViewModel`, sistem 3 nyawa, perhitungan XP, kartu kode monospace, komponen `QuizOption`, **Layar Victory (`B1-5`, `B2-5`, `B3-5`)** & **Layar Gagal (`B1-X`, `B2-X`, `B3-X`)** | Logika kuis anti-bug, transisi ke Victory/Gagal, evaluasi jawaban terakhir |
-| **Anggota 6** | Visual Builder & Galeri | `BuilderStageView` (animasi tumbuh/rakit Stage 1–5 + efek getar/runtuh), `SoundHapticHelper`, dan **Screen 05 (Galeri Koleksi + Filter Chip)** | Animasi pertumbuhan/rakitan halus untuk 3 objek & halaman Galeri terpisah |
-| **Anggota 7** | Konten Soal, QA & Presentasi | Penyusunan **30–45 soal Kotlin/Android** + pembahasan di `questions.json`, integrasi & QA Testing seluruh skenario, Laporan UAS & Slide Demo | `questions.json` tervalidasi, laporan bug/QA selesai, dokumen laporan & skrip demo UAS |
+| Anggota | Peran Utama | Branch Git Wajib | Cakupan Layar & Modul | Deliverable Utama |
+| :--- | :--- | :--- | :--- | :--- |
+| **Anggota 1** | Lead Setup & Auth UI | `feat/auth-ui` | Setup Repo, Gradle, Theme/Colors, Navigasi Utama, Splash, **Screen 01 (Login)** & **Screen 02 (Daftar)** | Skeleton proyek, navigasi Bottom Nav & Auth Graph, UI Login & Register dengan validasi form |
+| **Anggota 2** | UI/UX & Asset Specialist | `feat/assets-audio` | Pemeliharaan Figma, ekspor seluruh **18 Vector Drawable** (6 tahap Bunga, 6 tahap Roket, 6 tahap Robot), ikon UI, dan aset audio (`res/raw/`) | Paket lengkap `.xml` Vector Drawable rapi + file audio `sfx_*` + panduan aset |
+| **Anggota 3** | Data, Auth & Database | `feat/room-database` | `AppDatabase` (Room), `UserEntity`, `ChapterProgressEntity`, `QuizHistoryEntity`, `PasswordHasher`, `SessionManager`, `AuthRepository`, `QuizRepository` | Database berjalan penuh, auto-login, penyimpanan progres & riwayat kuis per akun |
+| **Anggota 4** | Home, Peta & Profil UI | `feat/home-map-profile` | **Screen 03 (Beranda)**, **Screen 04 (Peta Materi)**, **Screen 06 (Profil Akun & Riwayat Kuis + Toggle Suara/Haptic + Logout)** | 3 halaman utama terhubung langsung ke Room DB & SessionManager |
+| **Anggota 5** | Core Gameplay & Logic | `feat/quiz-engine` | `QuizViewModel`, sistem 3 nyawa, perhitungan XP, kartu kode monospace, komponen `QuizOption`, **Layar Victory (`B1-5`, `B2-5`, `B3-5`)** & **Layar Gagal (`B1-X`, `B2-X`, `B3-X`)** | Logika kuis anti-bug, transisi ke Victory/Gagal, evaluasi jawaban terakhir |
+| **Anggota 6** | Visual Builder & Galeri | `feat/builder-gallery` | `BuilderStageView` (animasi tumbuh/rakit Stage 1–5 + efek getar/runtuh), `SoundHapticHelper`, dan **Screen 05 (Galeri Koleksi + Filter Chip)** | Animasi pertumbuhan/rakitan halus untuk 3 objek & halaman Galeri terpisah |
+| **Anggota 7** | Konten Soal, QA & Presentasi | `feat/question-bank-qa` | Penyusunan **30–45 soal Kotlin/Android** + pembahasan di `questions.json`, integrasi & QA Testing seluruh skenario, Laporan UAS & Slide Demo | `questions.json` tervalidasi, laporan bug/QA selesai, dokumen laporan & skrip demo UAS |
 
-### 7.1 Strategi Branch Git
-- `main` → hanya berisi versi stabil siap demo.
-- `dev` → cabang integrasi seluruh anggota sebelum merge ke `main`.
-- Branch fitur per anggota: `feat/auth-ui`, `feat/assets-audio`, `feat/room-database`, `feat/home-map-profile`, `feat/quiz-engine`, `feat/builder-gallery`, `feat/question-bank-qa`.
-- Aturan wajib: selalu `git pull origin dev` sebelum mulai bekerja dan lakukan *Pull Request* ke `dev` minimal 2x seminggu.
+### 7.1 Strategi Branch Git & Fungsi `main` vs `dev`
+
+```text
+feat/<fitur-anggota>  ──(Pull Request)──▶  dev  ──(PR Rilis Stabil)──▶  main
+   (meja kerja)                        (ruang gabung)               (versi final demo)
+```
+
+- **`main` (Versi Stabil Siap Demo):** Hanya berisi kode yang 100% stabil, bebas error build, dan siap didemokan/dikumpulkan. **Tidak boleh ada anggota yang push langsung ke `main`.** Hanya di-update melalui **Pull Request `dev` → `main`** oleh Ketua Tim / Anggota 1.
+- **`dev` (Cabang Integrasi Tim):** Tempat menggabungkan hasil kerja seluruh 7 anggota dan melakukan pengujian bersama. Semua anggota membuat branch fitur **dari `dev`**, rutin menarik update (`git pull origin dev`), dan mengirim **Pull Request ke `dev`**.
+- **Branch Fitur per Anggota (`feat/...`):**
+  1. Anggota 1 → `feat/auth-ui`
+  2. Anggota 2 → `feat/assets-audio`
+  3. Anggota 3 → `feat/room-database`
+  4. Anggota 4 → `feat/home-map-profile`
+  5. Anggota 5 → `feat/quiz-engine`
+  6. Anggota 6 → `feat/builder-gallery`
+  7. Anggota 7 → `feat/question-bank-qa`
+- **Aturan Wajib:** Selalu jalankan `git pull origin dev` sebelum mulai bekerja dan lakukan *Pull Request* ke `dev` minimal 2x seminggu. Panduan langkah demi langkah membuat PR & melakukan Merge di GitHub tersedia lengkap di **Bagian 10.4**.
 
 ### 7.2 Jadwal Pengerjaan (*Roadmap 4 Minggu*)
 | Minggu | Fokus Utama | Target Selesai (*Milestone*) |
@@ -415,7 +428,7 @@ Pembagian kerja berikut **sinkron dengan kartu pembagian tim di Figma** agar sel
 
 Sebelum aplikasi dinyatakan siap untuk demo UAS, **seluruh poin berikut wajib lulus uji**:
 
-- [ ] **AC-01 (Register & Login):** Pengguna baru bisa mendaftar dengan validasi email & password (min. 6 karakter), lalu menutup aplikasi dan membuka ulang tetap langsung masuk ke Beranda (Auto-Login).
+- [x] **AC-01 (Register & Login):** Pengguna baru bisa mendaftar dengan validasi email & password (min. 6 karakter), lalu menutup aplikasi dan membuka ulang tetap langsung masuk ke Beranda (Auto-Login). *(Teruji di Emulator — 3 Des 2026 menggunakan kontrak `AuthRepository` sementara; tinggal migrasi ke Room oleh Anggota 3)*
 - [ ] **AC-02 (Multi-Akun Terpisah):** Logout dari Akun A dan Login ke Akun B menampilkan nama, XP, koleksi galeri, dan riwayat kuis milik Akun B secara terpisah.
 - [ ] **AC-03 (Progres Bab 1 — Bunga):** Menjawab benar berturut-turut di Bab 1 menumbuhkan objek `Pot → Batang → Daun → Kuncup → Bunga Mekar` dengan animasi halus dan membuka Bab 2.
 - [ ] **AC-04 (Progres Bab 2 — Roket):** Menjawab benar berturut-turut di Bab 2 merakit objek `Mesin → Badan → Sayap → Kepala → Roket Meluncur` dan membuka Bab 3.
@@ -428,6 +441,22 @@ Sebelum aplikasi dinyatakan siap untuk demo UAS, **seluruh poin berikut wajib lu
 ---
 
 ## 9. Panduan Teknis Cara Pembuatan (*Step-by-Step Implementation Guide*)
+
+### Status Progres Pengerjaan Tim (Checklist Tahap 0–8)
+- [x] **Tahap 0 — Persiapan Proyek Android Studio & Gradle** *(AGP `9.3.3` Built-in Kotlin, KSP `2.3.14`, Room `2.8.5`, Navigation `2.8.9`, Gson `2.11.0`, ViewBinding aktif — `BUILD SUCCESSFUL`)*
+- [x] **Tahap 1 — Setup Warna, Tema Material 3, Navigasi 9 Fragment, MainActivity + Auto-Login, LoginFragment & RegisterFragment** *(Anggota 1 — Selesai & Teruji di Emulator, 3 Des 2026)*
+- [ ] **Tahap 2 — Ekspor 18 Vektor & 4 Audio dari Figma ke Android** *(Anggota 2 · `feat/assets-audio`)*
+- [ ] **Tahap 3 — Room Database, Entities, DAO, PasswordHasher & AuthRepository Room** *(Anggota 3 · `feat/room-database`)*
+- [ ] **Tahap 4 — Bank Soal `assets/questions.json` (30–45 Soal)** *(Anggota 7 · `feat/question-bank-qa`)*
+- [ ] **Tahap 5 — Layar Beranda, Peta Materi & Profil + Riwayat Kuis** *(Anggota 4 · `feat/home-map-profile`)*
+- [ ] **Tahap 6 — QuizViewModel, Engine Kuis, Victory & Failed Screens** *(Anggota 5 · `feat/quiz-engine`)*
+- [ ] **Tahap 7 — BuilderStageView Animasi, SoundHapticHelper & Galeri Koleksi** *(Anggota 6 · `feat/builder-gallery`)*
+- [ ] **Tahap 8 — Integrasi Penuh, QA Mode Pesawat & Build APK Demo UAS** *(Semua Anggota)*
+
+> [!NOTE]
+> **Catatan Aktual Project (`com.example.codebloom`):**
+> - Package name aktual yang dipakai di proyek Android Studio adalah **`com.example.codebloom`** (sesuai `namespace` di `app/build.gradle.kts`). Anggota 2–7 wajib memakai `package com.example.codebloom...` saat menulis kode baru.
+> - Proyek memakai **AGP `9.3.3`** (Kotlin bawaan tanpa plugin `kotlin.android`), **KSP `2.3.14`**, dan **Room `2.8.5`** yang sudah terkonfigurasi rapi di `gradle/libs.versions.toml` dan lolos `gradlew assembleDebug`.
 
 Bagian ini disusun sebagai **buku resep praktis** agar setiap anggota tim (Anggota 1 sampai Anggota 7) dapat langsung mengeksekusi tugasnya di **Android Studio (Kotlin + XML ViewBinding + Material 3 + Room + Navigation Component)** tanpa kebingungan urutan pengerjaan.
 
@@ -495,7 +524,7 @@ git init
 git add .
 git commit -m "chore: initial CodeBloom project setup"
 git branch -M main
-git remote add origin https://github.com/syafiqwildanu/CodeBloom.git
+git remote add origin <URL_REPO_GITHUB_KALIAN>
 git push -u origin main
 git checkout -b dev
 git push -u origin dev
@@ -504,7 +533,7 @@ git push -u origin dev
 #### B. Cara Mulai Kerja untuk Anggota 2–7 (Alur Git Harian)
 Setiap anggota menjalankan perintah ini **satu kali** di awal:
 ```bash
-git clone https://github.com/syafiqwildanu/CodeBloom.git
+git clone <URL_REPO_GITHUB_KALIAN>
 cd CodeBloom
 git checkout dev
 git checkout -b feat/<nama-branch-kamu>
@@ -523,9 +552,9 @@ Lalu buka GitHub → buat **Pull Request** ke branch **`dev`** (bukan langsung k
 
 ---
 
-### 9.2 Tahap 1 — Setup Warna, Tema, Navigasi & Layar Auth (Anggota 1)
+### 9.2 Tahap 1 — Setup Warna, Tema, Navigasi & Layar Auth (Anggota 1) ✅ SELESAI & TERUJI
 
-1. **Salin seluruh token warna Figma** ke `res/values/colors.xml`:
+- [x] **1. Salin seluruh token warna Figma** ke `res/values/colors.xml`:
 ```xml
 <resources>
     <color name="brand_leaf_green">#2E7D32</color>
@@ -544,8 +573,8 @@ Lalu buka GitHub → buat **Pull Request** ke branch **`dev`** (bukan langsung k
     <color name="text_secondary">#52665A</color>
 </resources>
 ```
-2. **Atur tema Material 3** di `res/values/themes.xml` menggunakan induk `Theme.Material3.Light.NoActionBar` dengan `colorPrimary = @color/brand_leaf_green` dan `android:windowBackground = @color/surface_page_bg`.
-3. **Buat `res/navigation/nav_graph.xml`** berisi 9 tujuan Fragment utama:
+- [x] **2. Atur tema Material 3** di `res/values/themes.xml` (dan `values-night/themes.xml`) menggunakan induk `Theme.Material3.Light.NoActionBar` dengan `colorPrimary = @color/brand_leaf_green` dan `android:windowBackground = @color/surface_page_bg`.
+- [x] **3. Buat `res/navigation/nav_graph.xml`** berisi 9 tujuan Fragment utama (`com.example.codebloom.ui.*`) & `res/menu/bottom_nav_menu.xml`:
    - `loginFragment` (`startDestination`)
    - `registerFragment`
    - `homeFragment`
@@ -555,14 +584,14 @@ Lalu buka GitHub → buat **Pull Request** ke branch **`dev`** (bukan langsung k
    - `quizFragment` *(menerima argumen `chapterNumber: Int`)*
    - `victoryFragment` *(menerima argumen `chapterNumber`, `earnedXp`, `livesLeft`)*
    - `failedFragment` *(menerima argumen `chapterNumber`, `lastQuestionJson`, `selectedIndex`)*
-4. **Atur `MainActivity.kt`:**
+- [x] **4. Atur `MainActivity.kt`:**
    - Pasang `FragmentContainerView` + `BottomNavigationView` (3 menu: `Beranda`, `Galeri`, `Profil`).
    - Tambahkan `navController.addOnDestinationChangedListener`: **tampilkan** Bottom Navigation **hanya** di `homeFragment`, `galleryFragment`, dan `profileFragment`; **sembunyikan** (`View.GONE`) di Login, Register, Peta Materi, Quiz, Victory, dan Failed.
    - Saat aplikasi dibuka, cek `SessionManager.getActiveUserId()`: jika `!= -1`, langsung navigasi ke `homeFragment` (**Auto-Login**).
-5. **Bangun `LoginFragment` (Screen 01) & `RegisterFragment` (Screen 02):**
+- [x] **5. Bangun `LoginFragment` (Screen 01) & `RegisterFragment` (Screen 02):**
    - Gunakan `TextInputLayout` (`OutlinedBox`, radius `12dp`) sesuai desain Figma.
-   - Di `RegisterFragment`, pasang `addTextChangedListener` untuk menyalakan checklist validasi email (`Patterns.EMAIL_ADDRESS`) & panjang password (`>= 6` dan cocok dengan konfirmasi) secara real-time.
-   - Hubungkan tombol Submit ke `AuthRepository.login()` / `AuthRepository.register()` (dikerjakan Anggota 3).
+   - Di `RegisterFragment`, pasang `addTextChangedListener` untuk menyalakan checklist validasi nama (`>= 2`), email (`Patterns.EMAIL_ADDRESS`) & panjang password (`>= 6` dan cocok dengan konfirmasi) secara real-time.
+   - Hubungkan tombol Submit ke `AuthRepository.login()` / `AuthRepository.register()` *(sementara memakai `SharedPreferences` + SHA-256 agar langsung bisa diuji; siap diganti Room DB oleh Anggota 3 tanpa mengubah Fragment)*.
 
 ---
 
@@ -728,7 +757,7 @@ git config --global user.email "email_github_kamu@gmail.com"
 3. **Terima Undangan Kolaborator GitHub** dari Anggota 1 (Ketua/Lead Repo).
 4. **Clone Repo & Masuk ke Branch Tugas Masing-Masing** *(tunggu Anggota 1 konfirmasi branch `dev` sudah ready)*:
 ```bash
-git clone https://github.com/syafiqwildanu/CodeBloom.git
+git clone <URL_REPO_GITHUB_KALIAN>
 cd CodeBloom
 git checkout dev
 git pull origin dev
@@ -785,6 +814,81 @@ git push -u origin feat/<nama-branch-kamu>
 > **Aturan Anti-Konflik Keras:**
 > - **Jangan pernah** coding langsung di branch `main` atau `dev`.
 > - **Jangan pernah** mengubah `build.gradle.kts` atau `nav_graph.xml` diam-diam tanpa memberi tahu Anggota 1 di grup.
+
+### 10.4 Panduan Lengkap Pull Request (PR) & Merge di GitHub (`feat → dev` & `dev → main`)
+
+Bagian ini menjadi panduan langkah demi langkah di tampilan web GitHub agar seluruh anggota tidak salah arah branch saat membuat Pull Request maupun melakukan Merge.
+
+#### A. Cara Membuat Pull Request dari Branch Fitur ke `dev` *(Dilakukan Semua Anggota 1–7)*
+1. Pastikan perubahanmu di laptop sudah di-commit dan di-push ke GitHub:
+```bash
+git push -u origin feat/<nama-branch-kamu>
+```
+2. Buka halaman repositori GitHub tim (`https://github.com/syafiqwildanu/CodeBloom`).
+3. Klik tombol hijau **"Compare & pull request"** yang muncul di bagian atas halaman.
+   - *Jika tombol tersebut tidak muncul:* klik tab **Pull requests** → klik tombol hijau **New pull request**.
+4. **Periksa arah branch di bagian atas (WAJIB TELITI):**
+   - **`base:`** pilih **`dev`** *(JANGAN pilih `main`!)*
+   - **`compare:`** pilih **`feat/<nama-branch-kamu>`** *(sesuai branch masing-masing di Bagian 7)*
+   - Pastikan tampilannya terbaca: `base: dev` ← `compare: feat/<nama-branch-kamu>` dengan label hijau **✓ Able to merge**.
+5. Isi kolom **Title** dengan judul singkat dan jelas:
+   - *Contoh:* `feat(room): tambah UserEntity, DAO, dan AppDatabase`
+6. Isi kolom **Description** dengan ringkasan pekerjaan:
+   - Apa saja file/layar yang dibuat atau diubah.
+   - Lampirkan 1 screenshot bukti tampilan di Emulator/HP (bisa *copy-paste* langsung ke kotak deskripsi).
+7. *(Opsional)* Di panel kanan bagian **Reviewers**, pilih akun GitHub Ketua Tim (**Anggota 1**).
+8. Klik tombol hijau **Create pull request**, lalu salin link PR-nya dan kirim ke grup tim.
+
+#### B. Cara Review & Merge PR ke Branch `dev` *(Dilakukan Ketua Tim / Anggota 1)*
+1. Buka tab **Pull requests** di GitHub → klik PR anggota yang baru masuk.
+2. Buka tab **Files changed** dan cek cepat:
+   - Pastikan hanya file milik modul anggota tersebut yang berubah.
+   - Pastikan tidak ada file sistem lokal (seperti `local.properties` atau folder `.gradle/`) yang ikut ter-commit.
+3. Kembali ke tab **Conversation** dan cek kotak status di bagian bawah:
+   - **Jika centang hijau (`This branch has no conflicts with the base branch`):**
+     1. Klik tombol hijau **Merge pull request**.
+     2. Klik **Confirm merge**.
+     3. Beri tahu di grup tim bahwa PR sudah di-merge agar anggota lain bisa menjalankan `git pull origin dev`.
+   - **Jika muncul peringatan konflik (`This branch has conflicts that must be resolved`):**
+     1. Jangan paksa merge. Minta pemilik PR menjalankan di terminal Android Studio:
+     ```bash
+     git pull origin dev
+     ```
+     2. Selesaikan konflik lewat Android Studio (**Git → Resolve Conflicts**), tes **Run (`▶`)**, lalu commit & push ulang:
+     ```bash
+     git add .
+     git commit -m "chore: resolve merge conflict with dev"
+     git push
+     ```
+     3. PR di GitHub akan otomatis berubah jadi hijau dan siap di-merge.
+4. **Catatan:** Jangan klik *Delete branch* jika anggota tersebut masih akan melanjutkan pengerjaan di branch fitur yang sama pada hari berikutnya.
+
+#### C. Cara Membuat PR & Merge `dev` → `main` *(Rilis Stabil / Siap Demo — Hanya Ketua Tim / Anggota 1)*
+Merge ke `main` **tetap dilakukan lewat Pull Request**, hanya di momen **akhir milestone mingguan** atau **final sebelum demo UAS** setelah semua fitur di `dev` sudah digabung dan lulus uji.
+
+1. **Verifikasi Lokal di Branch `dev` Terlebih Dahulu:**
+```bash
+git checkout dev
+git pull origin dev
+```
+   - Jalankan aplikasi di Emulator/HP fisik dan pastikan tidak ada *force close* (untuk rilis final, pastikan seluruh 9 poin Checklist QA Bagian 8 lulus dalam Mode Pesawat).
+2. Buka repositori GitHub → klik tab **Pull requests** → klik **New pull request**.
+3. **Atur arah branch dengan benar:**
+   - **`base:`** pilih **`main`**
+   - **`compare:`** pilih **`dev`**
+   - Pastikan terbaca: `base: main` ← `compare: dev` dengan status **✓ Able to merge**.
+4. Isi **Title** dan **Description**:
+   - *Contoh Title:* `release: integrasi Milestone Minggu 3` atau `release: CodeBloom v1.0 Siap Demo UAS`
+   - *Description:* Rangkum modul apa saja yang sudah terintegrasi dan nyatakan bahwa aplikasi sudah lolos uji build & emulator.
+5. Klik **Create pull request**.
+6. Tinjau ringkasan di tab **Files changed**, lalu kembali ke tab **Conversation** → klik **Merge pull request** → klik **Confirm merge**.
+7. **PENTING:** **Jangan hapus branch `dev`** setelah merge selesai! Branch `dev` tetap dipertahankan sebagai cabang integrasi untuk perbaikan/milestone selanjutnya.
+8. Untuk mengambil versi rilis stabil & build APK demo di Android Studio:
+```bash
+git checkout main
+git pull origin main
+```
+   Lalu klik **Build → Build Bundle(s) / APK(s) → Build APK(s)**.
 
 ---
 
