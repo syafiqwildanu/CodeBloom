@@ -38,4 +38,29 @@
     <!-- Auth Errors -->
     <string name="error_empty_login">Email dan password wajib diisi</string>
     <string name="error_invalid_email">Format email tidak valid</string>
+
+    <!-- Collection gallery -->
+    <string name="gallery_title">Galeri Koleksi</string>
+    <string name="gallery_summary_initial">0 Selesai • 0 Perfect</string>
+    <string name="gallery_summary">%1$d Selesai • %2$d Perfect</string>
+    <string name="gallery_filter_all">Semua</string>
+    <string name="gallery_filter_completed">Selesai</string>
+    <string name="gallery_filter_progress">Proses</string>
+    <string name="gallery_filter_locked">Terkunci</string>
+    <string name="gallery_empty">Belum ada koleksi untuk filter ini.</string>
+    <string name="gallery_status_completed">Selesai • Tahap 5/5</string>
+    <string name="gallery_status_progress">Sedang dirakit • Tahap %1$d/5</string>
+    <string name="gallery_status_locked">Terkunci</string>
+    <string name="gallery_badge_perfect">PERFECT</string>
+    <string name="gallery_locked_message">Selesaikan Bab %1$d untuk membuka objek ini.</string>
+    <string name="chapter_flower">Bunga Matahari</string>
+    <string name="chapter_rocket">Roket Luar Angkasa</string>
+    <string name="chapter_robot">Robot Mini OOP</string>
+    <string name="builder_object_description">Objek rakitan CodeBloom</string>
+    <string name="builder_flower">Bunga Matahari</string>
+    <string name="builder_flower_failed">Bunga Matahari layu</string>
+    <string name="builder_rocket">Roket Luar Angkasa</string>
+    <string name="builder_rocket_failed">Roket rusak</string>
+    <string name="builder_robot">Robot Mini OOP</string>
+    <string name="builder_robot_failed">Robot korslet</string>
 </resources>
