@@ -13,6 +13,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.example.codebloom.R
 import com.example.codebloom.data.prefs.SessionManager
 import com.example.codebloom.data.repository.QuizRepository
@@ -49,7 +50,22 @@ class QuizFragment : Fragment() {
             }
         }
 
-        binding.btnBack.setOnClickListener { findNavController().navigateUp() }
+        binding.btnBack.setOnClickListener {
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle("Keluar dari kuis?")
+                .setMessage("Sesi ini akan berakhir dan hasilnya tidak disimpan.")
+                .setNegativeButton("Lanjut kuis", null)
+                .setPositiveButton("Keluar") { _, _ ->
+                    findNavController().navigate(
+                        R.id.chapterMapFragment,
+                        null,
+                        androidx.navigation.NavOptions.Builder()
+                            .setPopUpTo(R.id.homeFragment, false)
+                            .build()
+                    )
+                }
+                .show()
+        }
         optionButtons().forEachIndexed { index, button ->
             button.setOnClickListener { onOptionClicked(index) }
         }
@@ -85,6 +101,11 @@ class QuizFragment : Fragment() {
             state.isLastCorrect == false -> "Jawaban benar ditandai hijau. Coba soal ini lagi."
             else -> "Tahap ${state.currentStage}/5 • Rakit objek sambil menjawab"
         }
+        b.tvStageNext.text = when {
+            state.currentStage >= 5 -> "Final: rakitan sempurna!"
+            else -> "Berikutnya: Tahap ${state.currentStage + 1}"
+        }
+        b.tvFooterReminder.text = "Pilih jawaban yang benar untuk merakit bagian berikutnya • Salah 3x = Rusak!"
 
         val letters = listOf("A", "B", "C", "D")
         optionButtons().forEachIndexed { index, button ->

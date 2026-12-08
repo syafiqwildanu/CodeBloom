@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.navigation.NavOptions
@@ -32,6 +33,7 @@ class FailedFragment : Fragment() {
             else -> "Yah, Robot Korslet!"
         }
         binding.builderStageView.setStage(chapter, stage = 1, isFailed = true)
+        binding.cardFailedHero.setCardBackgroundColor(ContextCompat.getColor(requireContext(), chapterHeroColor(chapter)))
         binding.tvFailedTitle.text = failedTitle
 
         val question = arguments?.getString("lastQuestionJson")
@@ -67,6 +69,12 @@ class FailedFragment : Fragment() {
         binding.btnBackToMap.setOnClickListener {
             findNavController().navigate(R.id.chapterMapFragment)
         }
+    }
+
+    private fun chapterHeroColor(chapter: Int): Int = when (chapter) {
+        1 -> R.color.accent_gold_soft
+        2 -> R.color.accent_rocket_soft
+        else -> R.color.accent_robot_soft
     }
 
     override fun onDestroyView() {

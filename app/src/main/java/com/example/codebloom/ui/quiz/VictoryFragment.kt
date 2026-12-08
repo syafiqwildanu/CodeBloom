@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.navigation.NavOptions
@@ -32,6 +33,7 @@ class VictoryFragment : Fragment() {
         }
 
         binding.builderStageView.setStage(chapter, stage = 5)
+        binding.cardVictoryHero.setCardBackgroundColor(ContextCompat.getColor(requireContext(), chapterHeroColor(chapter)))
         binding.tvVictoryTitle.text = chapterTitle
         binding.tvVictoryEyebrow.text = "BAB $chapter SELESAI"
         binding.tvBadgePerfect.visibility = if (livesLeft == 3) View.VISIBLE else View.GONE
@@ -55,6 +57,12 @@ class VictoryFragment : Fragment() {
             binding.btnPrimaryAction.setOnClickListener { findNavController().navigate(R.id.chapterMapFragment) }
         }
         binding.btnSecondaryAction.setOnClickListener { findNavController().navigate(R.id.galleryFragment) }
+    }
+
+    private fun chapterHeroColor(chapter: Int): Int = when (chapter) {
+        1 -> R.color.accent_gold_soft
+        2 -> R.color.accent_rocket_soft
+        else -> R.color.accent_robot_soft
     }
 
     override fun onDestroyView() {

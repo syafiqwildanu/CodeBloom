@@ -78,6 +78,20 @@
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/tvStageNext"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="4dp"
+            android:background="@color/brand_mint_soft"
+            android:paddingStart="12dp"
+            android:paddingTop="5dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="5dp"
+            android:textColor="@color/brand_forest_dark"
+            android:textSize="12sp" />
+
+        <TextView
             android:id="@+id/tvTopicBadge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -165,5 +179,14 @@
             android:gravity="center"
             android:textColor="@color/text_secondary"
             android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvFooterReminder"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="center"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp" />
     </LinearLayout>
 </ScrollView>
