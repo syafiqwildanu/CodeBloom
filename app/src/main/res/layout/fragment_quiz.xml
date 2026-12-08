@@ -127,49 +127,33 @@
             android:textSize="17sp"
             android:textStyle="bold" />
 
-        <com.google.android.material.button.MaterialButton
+        <com.example.codebloom.ui.quiz.QuizOptionView
             android:id="@+id/btnOptionA"
-            style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:gravity="start|center_vertical"
-            android:minHeight="54dp"
-            android:textColor="@color/text_primary"
-            app:strokeColor="@color/surface_border" />
+            android:minHeight="54dp" />
 
-        <com.google.android.material.button.MaterialButton
+        <com.example.codebloom.ui.quiz.QuizOptionView
             android:id="@+id/btnOptionB"
-            style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:gravity="start|center_vertical"
-            android:minHeight="54dp"
-            android:textColor="@color/text_primary"
-            app:strokeColor="@color/surface_border" />
+            android:minHeight="54dp" />
 
-        <com.google.android.material.button.MaterialButton
+        <com.example.codebloom.ui.quiz.QuizOptionView
             android:id="@+id/btnOptionC"
-            style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:gravity="start|center_vertical"
-            android:minHeight="54dp"
-            android:textColor="@color/text_primary"
-            app:strokeColor="@color/surface_border" />
+            android:minHeight="54dp" />
 
-        <com.google.android.material.button.MaterialButton
+        <com.example.codebloom.ui.quiz.QuizOptionView
             android:id="@+id/btnOptionD"
-            style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:gravity="start|center_vertical"
-            android:minHeight="54dp"
-            android:textColor="@color/text_primary"
-            app:strokeColor="@color/surface_border" />
+            android:minHeight="54dp" />
 
         <TextView
             android:id="@+id/tvFeedback"

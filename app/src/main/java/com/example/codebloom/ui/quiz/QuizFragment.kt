@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -109,23 +108,18 @@ class QuizFragment : Fragment() {
 
         val letters = listOf("A", "B", "C", "D")
         optionButtons().forEachIndexed { index, button ->
-            button.text = "${letters[index]}   ${question.options.getOrElse(index) { "" }}"
-            val color = when {
-                state.lastSelectedIndex == index && state.isLastCorrect == true -> R.color.brand_mint_soft
-                state.isLastCorrect == false && index == question.correctIndex -> R.color.brand_mint_soft
-                state.lastSelectedIndex == index && state.isLastCorrect == false -> R.color.status_danger_soft
-                else -> R.color.surface_card
+            val optionState = when {
+                state.lastSelectedIndex == index && state.isLastCorrect == true -> QuizOptionState.CORRECT
+                state.isLastCorrect == false && index == question.correctIndex -> QuizOptionState.CORRECT
+                state.lastSelectedIndex == index && state.isLastCorrect == false -> QuizOptionState.WRONG
+                else -> QuizOptionState.DEFAULT
             }
-            button.backgroundTintList = ContextCompat.getColorStateList(requireContext(), color)
-            button.strokeColor = ContextCompat.getColorStateList(
-                requireContext(),
-                when (color) {
-                    R.color.brand_mint_soft -> R.color.brand_leaf_green
-                    R.color.status_danger_soft -> R.color.status_collapse_red
-                    else -> R.color.surface_border
-                }
+            button.bindOption(
+                key = letters[index],
+                answer = question.options.getOrElse(index) { "" },
+                state = optionState,
+                enabled = !state.isAnswering && state.status == QuizStatus.PLAYING
             )
-            button.isEnabled = !state.isAnswering && state.status == QuizStatus.PLAYING
         }
         b.tvFeedback.text = when {
             state.status == QuizStatus.FAILED -> "Nyawa habis · membuka evaluasi…"
