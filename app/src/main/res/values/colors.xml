@@ -6,6 +6,8 @@
     <color name="accent_sun_gold">#F59E0B</color>
     <color name="accent_gold_soft">#FEF3C7</color>
     <color name="accent_gold_text">#92400E</color>
+    <color name="accent_rocket_soft">#DBEAFE</color>
+    <color name="accent_robot_soft">#EDE9FE</color>
     <color name="status_collapse_red">#DC2626</color>
     <color name="status_danger_soft">#FEE2E2</color>
     <color name="code_editor_bg">#111827</color>
